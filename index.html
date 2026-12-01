@@ -227,7 +227,7 @@ tbody tr{animation:up .3s ease both}
 <section class="band" id="lessons" style="background:var(--panel)">
 <div class="wrap">
 <div class="sec-head"><h2>บทเรียน</h2><p>คีย์ลัดเป็นของ Windows · บน Mac ใช้ <kbd>Cmd</kbd> แทน <kbd>Ctrl</kbd> และ <kbd>Option</kbd> แทน <kbd>Alt</kbd></p></div>
-<div class="feat"><a class="slidebtn" href="https://claude.ai/artifact/5qnQYZyTVyERtu5fYqjad4" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22v5M10 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 10l6 3.5-6 3.5z" fill="currentColor"/></svg><span>สไลด์</span><small>เปิดแท็บใหม่ ↗</small></a></div>
+<div class="feat"><a class="slidebtn" href="photoshop-part1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22v5M10 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 10l6 3.5-6 3.5z" fill="currentColor"/></svg><span>สไลด์</span><small>PDF · เปิดแท็บใหม่ ↗</small></a></div>
 <div class="lessons">
 <nav class="list" aria-label="รายการบทเรียน"><h3>ส่วนที่ 1: พื้นฐาน</h3><div id="list"></div></nav>
 <article class="pane" id="pane" aria-live="polite"></article>
@@ -247,7 +247,7 @@ tbody tr{animation:up .3s ease both}
 <div class="wrap">
 <div class="sec-head"><h2>ไฟล์ประกอบ</h2></div>
 <div class="files">
-<div class="file"><h3>สไลด์ ส่วนที่ 1</h3><p>สไลด์ 19 หน้า พร้อมภาพประกอบ และโน้ตผู้สอน</p><a href="https://claude.ai/artifact/5qnQYZyTVyERtu5fYqjad4" target="_blank" rel="noopener">เปิดสไลด์</a><a href="photoshop-part1.pdf" target="_blank" rel="noopener">ดาวน์โหลด PDF (19 หน้า)</a></div>
+<div class="file"><h3>สไลด์ ส่วนที่ 1</h3><p>สไลด์ 19 หน้า พร้อมภาพประกอบ เปิดดูหรือดาวน์โหลดเป็น PDF</p><a href="photoshop-part1.pdf" target="_blank" rel="noopener">เปิดสไลด์ PDF (19 หน้า)</a></div>
 <div class="file"><h3>โจทย์งานท้ายบท</h3><p>โพสต์โปสเตอร์ 1080×1350 px ใช้ครบ 7 หัวข้อ</p><button type="button" data-go="7">ดูโจทย์</button></div>
 <div class="file"><h3>ตารางคีย์ลัด</h3><p>ค้นหาคีย์ลัดจากทุกบทได้ในหน้าเดียว</p><a href="#shortcuts">ไปที่ตาราง</a></div>
 </div>
@@ -336,7 +336,7 @@ const l=L[cur],last=cur===L.length-1;
 const sl=l.s[0]===l.s[1]?`สไลด์หน้า ${l.s[0]}`:`สไลด์หน้า ${l.s[0]}–${l.s[1]}`;
 pane.innerHTML=`<div><p class="meta">ส่วนที่ 1 · ${cur<7?'บทที่ '+(cur+1):'งานท้ายบท'}</p><h2>${l.t}</h2><p class="intro">${l.i}</p></div>
 <div class="art"><svg viewBox="0 0 640 360" role="img" aria-label="ภาพประกอบ ${l.t}">${art[cur]}</svg></div>
-<div class="slides"><span>ดูประกอบใน${sl}</span><a href="${DECK}#slide-${l.s[0]}">เปิดสไลด์ →</a></div>
+<div class="slides"><span>ดูประกอบใน${sl}</span><a href="photoshop-part1.pdf#page=${l.s[0]}" target="_blank" rel="noopener">เปิดสไลด์ PDF →</a></div>
 <div class="two"><div><h3>${last?'ขั้นตอน':'สาระสำคัญ'}</h3><${last?'ol':'ul'} class="pts">${l.p.map(x=>`<li>${x}</li>`).join('')}</${last?'ol':'ul'}></div>
 ${l.k.length?`<div><h3>คีย์ลัด</h3><div class="keys">${l.k.map(([a,b])=>`<div><span>${kb(a)}</span><span>${b}</span></div>`).join('')}</div></div>`:'<div></div>'}</div>
 <div class="ex"><h3>${last?'ส่งงานและตรวจงาน':'ลองทำ'}</h3><ol>${l.e.map(x=>`<li>${x}</li>`).join('')}</ol></div>
