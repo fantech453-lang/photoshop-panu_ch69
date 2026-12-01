@@ -539,9 +539,22 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 .dcol.sp::before,.fs.sp::before{content:"";position:absolute;inset:-3px;border-radius:inherit;padding:3px;background:conic-gradient(from var(--ba),#F49424,#FFF3D6,#F49424,#7A4A0A,#F49424);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none;z-index:5}
 .f2cv{position:relative}
 @media(prefers-reduced-motion:no-preference){.dcol.sp::before,.fs.sp::before{animation:bspin 3s linear infinite}.spb{animation:spglow 2s ease-in-out infinite}@keyframes spglow{50%{box-shadow:0 0 0 6px rgba(244,148,36,.25)}}}
+
+/* side decorations on wide screens */
+.sdeco{display:none}
+@media(min-width:1400px){
+.sdeco{display:block;position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.sd{position:absolute;top:50%;font-family:'Kanit',sans-serif;font-weight:700;font-size:clamp(90px,7.5vw,140px);line-height:1;letter-spacing:.02em;white-space:nowrap;color:transparent;-webkit-text-stroke:1.5px rgba(244,148,36,.22);text-stroke:1.5px rgba(244,148,36,.22)}
+.sl{left:calc((100vw - 1240px)/4);transform:translate(-50%,calc(-50% + var(--py,0px))) rotate(-90deg)}
+.sr{right:calc((100vw - 1240px)/4);transform:translate(50%,calc(-50% - var(--py,0px))) rotate(90deg);-webkit-text-stroke-color:rgba(255,255,255,.12)}
+.sg{position:absolute;right:-180px;bottom:-120px;width:520px;height:520px;border-radius:50%;background:#F49424;filter:blur(110px);opacity:.18}
+main,footer{position:relative;z-index:1}
+}
+@media(min-width:1400px) and (prefers-reduced-motion:no-preference){.sg{animation:drift 18s ease-in-out infinite alternate}}
 </style>
 </head>
 <body>
+<div class="sdeco" aria-hidden="true"><span class="sd sl">CLICK FOR STUDY · CLICK FOR STUDY</span><span class="sd sr">WORLD OF DESIGN · WORLD OF DESIGN</span><i class="sg"></i></div>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="#home" data-home aria-label="TUTOR · PANU_WAT69"><img src="logo-w.png" alt="TUTOR" width="261" height="160" class="blogo"><span class="bsub">PANU_WAT69</span></a>
@@ -891,6 +904,8 @@ r.addEventListener('mouseenter',()=>r.classList.add('paused'));r.addEventListene
 r.addEventListener('focusin',()=>r.classList.add('paused'));r.addEventListener('focusout',()=>r.classList.remove('paused'));
 let sx=null;r.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});r.addEventListener('touchend',e=>{if(sx===null)return;const dx=e.changedTouches[0].clientX-sx;if(Math.abs(dx)>50){show(k+(dx<0?1:-1));start()}sx=null});
 show(0);start()}}
+
+{const d=document.querySelector('.sdeco');if(d&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{d.style.setProperty('--py',(scrollY*-0.25%2400)+'px');t=0})},{passive:true})}}
 </script>
 </body>
 </html>
