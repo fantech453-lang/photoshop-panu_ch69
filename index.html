@@ -42,6 +42,9 @@ kbd{font-family:Consolas,'Courier New',monospace;font-weight:700;font-size:.88em
 .nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 .nav a{text-decoration:none;padding:10px 14px;border-radius:8px;color:#BDBDBD;min-height:44px;display:flex;align-items:center}
 .nav a:hover{background:#1C1C1C;color:#F2F2F2}
+.nav a.navtt{gap:8px;margin-left:6px;background:#F49424;color:#0D0D0D;font-weight:600;font-family:'Kanit',sans-serif;white-space:nowrap;transition:transform .15s ease,box-shadow .2s}
+.nav a.navtt:hover{background:#F49424;color:#0D0D0D;transform:translateY(-2px);box-shadow:0 6px 18px rgba(244,148,36,.35)}
+.nav a.navtt:active{transform:scale(.95)}
 
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
 .badge{display:inline-flex;align-items:center;gap:8px;font-family:'Kanit',sans-serif;font-weight:600;font-size:17px;color:var(--acc);border:2px solid var(--acc);background:light-dark(rgba(184,101,10,.08),rgba(244,148,36,.12));padding:6px 16px;border-radius:999px;margin-bottom:16px}
@@ -206,7 +209,8 @@ tbody tr{animation:up .3s ease both}
 .top .wrap{gap:10px 16px;min-height:56px;padding-top:6px;padding-bottom:6px}
 .brand{font-size:17px}
 body:not(.in) .nav{width:auto;margin-left:auto}
-.hm a{display:none}
+.hm a:not(.navtt){display:none}
+.nav a.navtt{margin-left:0;padding:8px 12px;min-height:40px;font-size:14px}
 .cls .navbtn{order:-1;margin-right:4px;flex:none}
 .hero{padding-top:8px}
 .courses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scroll-padding-inline:max(5vw,16px)}
@@ -604,7 +608,7 @@ html.cc .cur{display:block}
 <a class="brand" href="#home" data-home aria-label="TUTOR · PANU_WAT69"><img src="logo-w.png" alt="TUTOR" width="261" height="160" class="blogo"><span class="bsub">PANU_WAT69</span></a>
 <nav class="nav" aria-label="เมนูหลัก">
 <span class="cls" style="display:contents"><a href="#lessons">บทเรียน</a><a href="#shortcuts">คีย์ลัด</a><a href="#files">ไฟล์ประกอบ</a><button type="button" class="navbtn" data-home>← หน้าแรก</button></span>
-<span class="hm" style="display:contents"><a href="#contact">ติดต่อ</a><button type="button" class="navbtn on" data-enter>เข้าเรียนฟรี</button></span>
+<span class="hm" style="display:contents"><a href="#courses">คอร์ส</a><a href="#works">ผลงาน</a><a href="#me">เกี่ยวกับฉัน</a><a href="#contact">ติดต่อ</a><a class="navtt" href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg>ติดตาม TikTok</a></span>
 </nav>
 </div>
 </header>
@@ -670,7 +674,7 @@ html.cc .cur{display:block}
 <div class="rnav"><button type="button" class="rbtn" id="rPrev" aria-label="คอร์สก่อนหน้า">‹</button><div class="rdots" id="rDots"><button type="button" class="rdot on" data-k="0" aria-label="ไปคอร์สแนะนำที่ 1"><i></i></button><button type="button" class="rdot" data-k="1" aria-label="ไปคอร์สแนะนำที่ 2"><i></i></button><button type="button" class="rdot" data-k="2" aria-label="ไปคอร์สแนะนำที่ 3"><i></i></button><button type="button" class="rdot" data-k="3" aria-label="ไปคอร์สแนะนำที่ 4"><i></i></button><button type="button" class="rdot" data-k="4" aria-label="ไปคอร์สแนะนำที่ 5"><i></i></button><button type="button" class="rdot" data-k="5" aria-label="ไปคอร์สแนะนำที่ 6"><i></i></button></div><button type="button" class="rbtn" id="rNext" aria-label="คอร์สถัดไป">›</button></div>
 </div>
 </div>
-<div class="wrap duohead"><div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>ฟรี 3 คอร์ส · เสียเงิน 3 คอร์ส</p></div></div>
+<div class="wrap duohead" id="courses"><div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>ฟรี 3 คอร์ส · เสียเงิน 3 คอร์ส</p></div></div>
 <div class="zone zfree">
 <div class="zh"><span class="zt">FREE</span><div><h3>โซนเรียนฟรี</h3><p>เรียนได้ทันที ไม่มีค่าใช้จ่าย</p></div></div>
 <div class="duo duo3">
