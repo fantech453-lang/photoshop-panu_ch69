@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ห้องเรียน Photoshop</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;600;700&family=Sarabun:wght@400;600&display=swap">
+<style>
+/* VOICE: เป็นกันเอง ชัด เหมือนห้องเรียนสายดีไซน์
+   IDEA: หน้าเว็บคือพื้นที่ทำงานของ Photoshop: canvas โปร่งใส กรอบ Free Transform เลเยอร์ซ้อน
+   PICTURE: canvas ลายตาราง มีเลเยอร์ภาพซ้อนอยู่ในกรอบ Free Transform
+   COLOUR/TYPE: หมึกเข้ม #151922, ฟ้า #31A8FF, ส้ม #FF9A3C · Kanit + Sarabun
+   LAYOUT: เมนู > หัวเว็บ + canvas > บทเรียน (รายการ + เนื้อหา) > คีย์ลัด > ไฟล์ประกอบ > เกี่ยวกับ > ท้ายเว็บ */
+:root{color-scheme:light dark;
+--bg:light-dark(#F3F1EA,#12151C);--bg2:light-dark(#FBFAF6,#1A1F2A);--panel:light-dark(#E8E4D9,#222836);
+--ink:light-dark(#151922,#EEF1F6);--soft:light-dark(#4A5263,#B7C0D1);--line:light-dark(#D6D1C4,#343C4E);
+--acc:light-dark(#0A5FA3,#31A8FF);--warm:#FF9A3C;--chk1:light-dark(#FFFFFF,#262C3A);--chk2:light-dark(#E3DFD4,#30374A)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Sarabun',Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:'Kanit',Tahoma,sans-serif;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,5vw,52px);font-weight:700}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:600}
+h3{font-size:20px;font-weight:600}
+p{margin:0}
+a{color:inherit}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.chk{background-color:var(--chk1);background-image:linear-gradient(45deg,var(--chk2) 25%,transparent 25%,transparent 75%,var(--chk2) 75%),linear-gradient(45deg,var(--chk2) 25%,transparent 25%,transparent 75%,var(--chk2) 75%);background-size:24px 24px;background-position:0 0,12px 12px}
+kbd{font-family:Consolas,'Courier New',monospace;font-weight:700;font-size:.88em;color:var(--acc);white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:5;background:#151922;color:#EEF1F6;border-bottom:1px solid #343C4E}
+.top .wrap{display:flex;align-items:center;gap:24px;padding:0 max(5vw,16px);min-height:64px;flex-wrap:wrap}
+.brand{font-family:'Kanit',sans-serif;font-weight:600;font-size:20px;text-decoration:none;display:flex;align-items:center;gap:10px}
+.brand .logo{width:32px;height:32px;display:block;flex:none}
+.nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.nav a{text-decoration:none;padding:10px 14px;border-radius:8px;color:#B7C0D1;min-height:44px;display:flex;align-items:center}
+.nav a:hover{background:#222836;color:#EEF1F6}
+
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.badge{display:inline-flex;align-items:center;gap:8px;font-family:'Kanit',sans-serif;font-weight:600;font-size:17px;color:var(--acc);border:2px solid var(--acc);background:light-dark(rgba(10,95,163,.08),rgba(49,168,255,.12));padding:6px 16px;border-radius:999px;margin-bottom:16px}
+.courses{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.feat{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:-12px 0 28px}
+.slidebtn{display:inline-flex;align-items:center;gap:12px;min-height:60px;padding:0 26px 0 20px;border-radius:16px;background:linear-gradient(135deg,#31A8FF,#0A5FA3);color:#FBFAF6;text-decoration:none;font-family:'Kanit',sans-serif;font-weight:700;font-size:24px;box-shadow:0 14px 30px -14px rgba(49,168,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}
+.slidebtn svg{width:32px;height:32px;flex:none}
+.slidebtn small{font-size:14px;font-weight:600;opacity:.85;padding-left:12px;border-left:2px solid rgba(255,255,255,.35)}
+@media(prefers-reduced-motion:no-preference){
+.slidebtn{animation:sglow 2.4s ease-in-out infinite;transition:transform .2s cubic-bezier(.3,1.6,.5,1)}
+.slidebtn:hover{transform:translateY(-3px) scale(1.03)}
+.slidebtn.bounce{animation:boing .6s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sglow{50%{box-shadow:0 0 0 8px rgba(49,168,255,.18),0 14px 30px -14px rgba(49,168,255,.9),inset 0 1px 0 rgba(255,255,255,.35)}}
+@keyframes boing{0%{transform:scale(1)}20%{transform:scale(.86)}45%{transform:scale(1.14) rotate(-2deg)}65%{transform:scale(.96) rotate(1deg)}82%{transform:scale(1.04)}100%{transform:scale(1)}}
+}
+.course{display:flex;flex-direction:column;text-align:left;padding:0;border:2px solid var(--line);border-radius:16px;background:var(--bg2);overflow:hidden;cursor:pointer}
+.course.open{border-color:var(--acc)}
+.cv{position:relative;aspect-ratio:16/10}
+.cv svg{position:absolute;inset:0;width:100%;height:100%}
+.cv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%}
+@media(prefers-reduced-motion:no-preference){.cv img{transition:transform .5s cubic-bezier(.2,.8,.2,1)}.course.open:hover .cv img{transform:scale(1.06)}}
+.ctag{position:absolute;top:12px;left:12px;background:#FF9A3C;color:#151922;font-family:'Kanit',sans-serif;font-weight:700;font-size:14px;padding:2px 12px;border-radius:999px}
+.cb{padding:18px 20px 22px;display:grid;gap:4px}
+.cn{font-size:14px;color:var(--soft)}
+.cs{font-size:15px;color:var(--acc);font-family:'Kanit',sans-serif;font-weight:600}
+.locked .cv{filter:saturate(.6)}
+.locked .cv::after{content:"";position:absolute;inset:0;background:light-dark(rgba(243,241,234,.45),rgba(18,21,28,.55))}
+.locked svg{z-index:1}
+.locked .cs{color:var(--soft)}
+.pad .shk{stroke:#B7C0D1}.pad .bdy{fill:#B7C0D1}
+.course.no{border-color:#E5484D;box-shadow:0 0 0 4px rgba(229,72,77,.25)}
+.course.no .chn{stroke:#E5484D}.course.no .pad .shk{stroke:#E5484D}.course.no .pad .bdy{fill:#E5484D}
+.course.no .cs{color:#E5484D}
+.course.no .cv::after{background:rgba(229,72,77,.18)}
+@media(max-width:860px){.courses{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:no-preference){
+.course{transition:transform .2s ease,border-color .2s,box-shadow .2s}
+.course.open:hover{transform:translateY(-4px)}
+.course.no{animation:shake .45s ease}
+.course.no .pad{animation:jig .45s ease}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(7px)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+@keyframes jig{30%{transform:translate(200px,132px) rotate(-10deg)}60%{transform:translate(200px,132px) rotate(8deg)}}
+}
+.tags{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}.tags .badge{margin-bottom:0}
+.free{display:inline-flex;align-items:center;gap:10px;font-family:'Kanit',sans-serif;font-weight:700;font-size:20px;letter-spacing:.04em;color:#151922;background:#FF9A3C;border:2px solid #FF9A3C;padding:4px 16px;border-radius:999px;box-shadow:0 8px 20px -10px rgba(255,154,60,.9)}
+.free span{font-weight:600;font-size:16px;letter-spacing:0;padding-left:10px;border-left:2px solid rgba(21,25,34,.35)}
+@media(prefers-reduced-motion:no-preference){.free{animation:glow 2.2s ease-in-out infinite}@keyframes glow{50%{box-shadow:0 0 0 6px rgba(255,154,60,.25),0 8px 20px -10px rgba(255,154,60,.9)}}}
+.badge::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--warm)}
+.hero .lead{font-size:19px;color:var(--soft);margin-top:16px;max-width:34em}
+.facts{display:flex;gap:28px;margin-top:24px;flex-wrap:wrap}
+.facts b{display:block;font-family:'Kanit',sans-serif;font-size:30px;line-height:1.1;color:var(--acc)}
+.facts span{font-size:15px;color:var(--soft)}
+.hero .acts{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;border:2px solid var(--acc);background:var(--acc);color:light-dark(#FBFAF6,#151922);font-family:'Kanit',sans-serif;font-weight:600;text-decoration:none;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--acc)}
+.canvas{position:relative;aspect-ratio:4/3;border-radius:6px;box-shadow:0 30px 60px -30px rgba(0,0,0,.45);margin-top:34px}
+.poster{margin:0;border-radius:16px;overflow:hidden;box-shadow:0 30px 60px -28px rgba(0,0,0,.6);border:2px solid light-dark(#D6D1C4,#2F4A8A);aspect-ratio:1}
+.poster img{display:block;width:100%;height:100%;object-fit:cover}
+@media(prefers-reduced-motion:no-preference){.poster{transition:transform .4s cubic-bezier(.2,.8,.2,1),box-shadow .4s}.poster:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:0 40px 70px -28px rgba(0,0,0,.7)}}
+.canvas svg{position:absolute;inset:0;width:100%;height:100%}
+.tab{position:absolute;left:0;top:-34px;background:#151922;color:#B7C0D1;font-size:13px;padding:6px 12px;border-radius:6px 6px 0 0;white-space:nowrap}
+
+.sec-head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:28px}
+.sec-head p{color:var(--soft)}
+.lessons{display:grid;grid-template-columns:320px minmax(0,1fr);gap:28px;align-items:start}
+.list{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px}
+@media(min-width:861px){.list{position:sticky;top:80px}}
+.list h3{font-size:15px;color:var(--soft);padding:10px 12px 6px;font-weight:400}
+.list button{display:flex;gap:12px;align-items:center;width:100%;text-align:left;min-height:52px;padding:8px 12px;border:0;border-radius:10px;background:none;cursor:pointer;line-height:1.3}
+.list button:hover{background:var(--panel)}
+.list button[aria-current=true]{background:var(--acc);color:light-dark(#FBFAF6,#151922)}
+.list .n{font-family:'Kanit',sans-serif;font-weight:600;width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:var(--panel);color:var(--ink);flex:none}
+.list button[aria-current=true] .n{background:rgba(255,255,255,.25);color:inherit}
+.pane{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:clamp(18px,3vw,32px);display:grid;gap:24px}
+.pane .meta{color:var(--soft);font-size:15px;margin-bottom:6px}
+.pane .intro{font-size:19px;color:var(--soft);margin-top:10px}
+.art{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden}
+.art svg{position:absolute;inset:0;width:100%;height:100%}
+.slides{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 18px;border:1px solid var(--line);border-radius:12px}
+.slides a{font-family:'Kanit',sans-serif;font-weight:600;color:var(--acc);min-height:44px;display:inline-flex;align-items:center}
+.two{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px}
+.pts{margin:12px 0 0;padding-left:1.2em;display:grid;gap:8px}
+.keys{margin-top:12px;display:grid;gap:8px}
+.keys div{display:flex;gap:12px;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:8px;font-size:16px}
+.keys div span:last-child{text-align:right;color:var(--soft)}
+.ex{background:var(--panel);border-radius:12px;padding:20px 22px;border-left:6px solid var(--warm)}
+.ex ol{margin:10px 0 0;padding-left:1.3em;display:grid;gap:6px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pager button{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:none;cursor:pointer}
+.pager button:disabled{opacity:.4;cursor:default}
+
+.search{display:flex;gap:12px;margin-bottom:16px;flex-wrap:wrap;align-items:center}
+.search input{font-size:16px;min-height:48px;padding:0 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg2);width:min(420px,100%)}
+.search span{color:var(--soft);font-size:15px}
+table{width:100%;border-collapse:collapse;background:var(--bg2);border-radius:12px;overflow:hidden}
+th,td{text-align:left;padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:'Kanit',sans-serif;font-weight:600;font-size:15px;color:var(--soft);background:var(--panel)}
+td:first-child{width:28%}
+.empty{padding:24px;color:var(--soft);text-align:center}
+
+.files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.file{border:1px solid var(--line);background:var(--bg2);border-radius:14px;padding:22px;display:grid;gap:8px;align-content:start}
+.file p{color:var(--soft);font-size:16px}
+.file a,.file button{justify-self:start;font-family:'Kanit',sans-serif;font-weight:600;color:var(--acc);min-height:44px;display:inline-flex;align-items:center;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline}
+.about{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.about p{color:var(--soft);margin-top:8px}
+
+.navbtn{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid #46506A;background:none;color:#EEF1F6;cursor:pointer;font-family:'Kanit',sans-serif}
+.navbtn.on{background:#31A8FF;border-color:#31A8FF;color:#151922;font-weight:600}
+body:not(.in) .cls{display:none!important}body.in .hm{display:none!important}
+.welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:0}
+footer{background:#151922;color:#B7C0D1;font-size:15px}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media(max-width:860px){.lessons{grid-template-columns:minmax(0,1fr)}.files,.about{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}
+table{font-size:15px}thead{display:none}tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}td{border:0;padding:3px 16px;width:auto!important}}
+
+/* motion */
+.btn,.navbtn,.list button,.pager button,.file a,.file button{position:relative;overflow:hidden}
+#wipe{position:fixed;inset:0;z-index:50;background:#31A8FF;display:grid;place-items:center;clip-path:inset(0 100% 0 0);pointer-events:none}
+#wipe .wl{display:flex;align-items:center;gap:14px;font-family:'Kanit',sans-serif;font-weight:600;font-size:clamp(24px,4vw,36px);color:#151922}
+#wipe svg{width:56px;height:56px}
+@media(prefers-reduced-motion:no-preference){
+.btn,.navbtn,.list button,.pager button{transition:transform .15s ease,background-color .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 24px -12px rgba(10,95,163,.8)}
+.btn:active,.navbtn:active,.list button:active,.pager button:active{transform:scale(.95)}
+.list button:hover:not([aria-current=true]){transform:translateX(4px)}
+.rip{position:absolute;border-radius:50%;background:currentColor;opacity:.3;pointer-events:none;transform:scale(0);animation:rip .55s ease-out forwards}
+@keyframes rip{to{transform:scale(4);opacity:0}}
+.pane.sw{animation:sw .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes sw{from{opacity:0;transform:translateX(var(--dx,24px))}}
+.pane.sw .art{animation:pop .5s .08s cubic-bezier(.2,.8,.2,1) both}
+@keyframes pop{from{opacity:0;transform:scale(.96)}}
+.pane.sw .pts li{animation:up .4s cubic-bezier(.2,.8,.2,1) both}
+.pane.sw .pts li:nth-child(2){animation-delay:.05s}.pane.sw .pts li:nth-child(3){animation-delay:.1s}.pane.sw .pts li:nth-child(4){animation-delay:.15s}.pane.sw .pts li:nth-child(5){animation-delay:.2s}.pane.sw .pts li:nth-child(n+6){animation-delay:.25s}
+@keyframes up{from{opacity:0;transform:translateY(10px)}}
+.file,.about>div{transition:transform .25s ease,box-shadow .25s ease}
+.rv{opacity:0;transform:translateY(24px);transition:opacity .6s ease,transform .6s cubic-bezier(.2,.8,.2,1)}
+.rv.seen{opacity:1;transform:none}
+.rv.seen:hover{transition-delay:0s!important}
+.file:hover{transform:translateY(-4px);box-shadow:0 16px 32px -20px rgba(0,0,0,.5)}
+.fl{animation:fl 4s ease-in-out infinite}.fl2{animation-delay:-1.3s}.fl3{animation-delay:-2.6s}
+@keyframes fl{50%{transform:translateY(-10px)}}
+.ants{animation:ants 1s linear infinite}@keyframes ants{to{stroke-dashoffset:-21}}
+.view-in{animation:vin .5s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(16px)}}
+tbody tr{animation:up .3s ease both}
+}
+</style>
+</head>
+<body>
+<header class="top">
+<div class="wrap">
+<a class="brand" href="#home" data-home><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#151922" stroke="#31A8FF" stroke-width="2"/><polygon points="16,17 26,21 16,25 6,21" fill="#0A5FA3"/><polygon points="16,12 26,16 16,20 6,16" fill="#FF9A3C"/><polygon points="16,7 26,11 16,15 6,11" fill="#31A8FF"/></svg>ห้องเรียน Photoshop</a>
+<nav class="nav" aria-label="เมนูหลัก">
+<span class="cls" style="display:contents"><a href="#lessons">บทเรียน</a><a href="#shortcuts">คีย์ลัด</a><a href="#files">ไฟล์ประกอบ</a><button type="button" class="navbtn" data-home>← หน้าแรก</button></span>
+<span class="hm" style="display:contents"><a href="#about">เกี่ยวกับคอร์ส</a><button type="button" class="navbtn on" data-enter>เข้าสู่ห้องเรียน</button></span>
+</nav>
+</div>
+</header>
+
+<main id="home">
+<div id="v-home">
+<section class="band">
+<div class="wrap hero">
+<div>
+<div class="tags"><p class="badge">ส่วนที่ 1 · พื้นฐาน</p><p class="free">FREE <span>เรียนฟรี</span></p></div>
+<h1>Photoshop พื้นฐาน</h1>
+<p class="lead">ปูพื้นฐานที่ใช้ในทุกงาน ตั้งแต่การตั้งค่าไฟล์ โหมดสี เลเยอร์ มาสก์ Smart Object การตัดภาพ ไปจนถึงการจัดตัวอักษร แล้วจบด้วยโปสเตอร์ 1 ชิ้นที่ใช้ครบทุกหัวข้อ</p>
+<div class="facts">
+<div><b>7</b><span>บทเรียน</span></div>
+<div><b>1</b><span>งานท้ายบท</span></div>
+<div><b>19</b><span>สไลด์ประกอบ</span></div>
+</div>
+<div class="acts">
+<button type="button" class="btn" data-enter>เข้าเรียนฟรี →</button>
+<a class="btn ghost" href="#about">เกี่ยวกับคอร์ส</a>
+</div>
+</div>
+<figure class="poster"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics ผลงานโดย PANU_WAt69" width="1200" height="1200"></figure>
+</div>
+</section>
+</div>
+<div id="v-class" hidden>
+<section class="band welcome"><div class="wrap" style="width:100%"><p class="badge">ห้องเรียน · ส่วนที่ 1: พื้นฐาน</p></div></section>
+<section class="band" id="lessons" style="background:var(--panel)">
+<div class="wrap">
+<div class="sec-head"><h2>บทเรียน</h2><p>คีย์ลัดเป็นของ Windows · บน Mac ใช้ <kbd>Cmd</kbd> แทน <kbd>Ctrl</kbd> และ <kbd>Option</kbd> แทน <kbd>Alt</kbd></p></div>
+<div class="feat"><a class="slidebtn" href="https://claude.ai/artifact/5qnQYZyTVyERtu5fYqjad4" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22v5M10 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 10l6 3.5-6 3.5z" fill="currentColor"/></svg><span>สไลด์</span><small>เปิดแท็บใหม่ ↗</small></a></div>
+<div class="lessons">
+<nav class="list" aria-label="รายการบทเรียน"><h3>ส่วนที่ 1: พื้นฐาน</h3><div id="list"></div></nav>
+<article class="pane" id="pane" aria-live="polite"></article>
+</div>
+</div>
+</section>
+
+<section class="band" id="shortcuts">
+<div class="wrap">
+<div class="sec-head"><h2>คีย์ลัดรวม</h2><p>รวมคีย์ลัดจากทุกบท</p></div>
+<div class="search"><label for="q" style="position:absolute;left:-9999px">ค้นหาคีย์ลัด</label><input id="q" type="search" placeholder="ค้นหา เช่น mask, Ctrl+T, ตัวอักษร"><span id="qn"></span></div>
+<table><thead><tr><th>คีย์</th><th>ทำอะไร</th><th>บท</th></tr></thead><tbody id="kt"></tbody></table>
+</div>
+</section>
+
+<section class="band" id="files" style="background:var(--panel)">
+<div class="wrap">
+<div class="sec-head"><h2>ไฟล์ประกอบ</h2></div>
+<div class="files">
+<div class="file"><h3>สไลด์ ส่วนที่ 1</h3><p>สไลด์ 19 หน้า พร้อมภาพประกอบ และโน้ตผู้สอน</p><a href="https://claude.ai/artifact/5qnQYZyTVyERtu5fYqjad4">เปิดสไลด์</a></div>
+<div class="file"><h3>โจทย์งานท้ายบท</h3><p>โพสต์โปสเตอร์ 1080×1350 px ใช้ครบ 7 หัวข้อ</p><button type="button" data-go="7">ดูโจทย์</button></div>
+<div class="file"><h3>ตารางคีย์ลัด</h3><p>ค้นหาคีย์ลัดจากทุกบทได้ในหน้าเดียว</p><a href="#shortcuts">ไปที่ตาราง</a></div>
+</div>
+</div>
+</section>
+
+</div>
+<div id="v-home2">
+<section class="band" id="courses" style="background:var(--panel)">
+<div class="wrap">
+<div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>เปิดแล้ว 1 คอร์ส</p></div>
+<div class="courses">
+<button type="button" class="course open" data-enter>
+<div class="cv"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics" loading="lazy"><span class="ctag">FREE</span></div>
+<div class="cb"><p class="cn">คอร์สที่ 1</p><h3>Photoshop พื้นฐาน</h3><p class="cs">7 บทเรียน · เข้าเรียนได้เลย →</p></div>
+</button>
+<button type="button" class="course locked" data-lock aria-label="คอร์สที่ 2 ล็อกอยู่">
+<div class="cv chk"><svg viewBox="0 0 400 250" aria-hidden="true"><g class="chn" stroke="#7A86A3"><ellipse cx="-20" cy="-10" rx="22" ry="11" transform="rotate(32 -20 -10)" fill="none" stroke-width="7"/><ellipse cx="0" cy="2" rx="20" ry="5" transform="rotate(32 0 2)" fill="none" stroke-width="6"/><ellipse cx="20" cy="15" rx="22" ry="11" transform="rotate(32 20 15)" fill="none" stroke-width="7"/><ellipse cx="40" cy="27" rx="20" ry="5" transform="rotate(32 40 27)" fill="none" stroke-width="6"/><ellipse cx="60" cy="39" rx="22" ry="11" transform="rotate(32 60 39)" fill="none" stroke-width="7"/><ellipse cx="80" cy="51" rx="20" ry="5" transform="rotate(32 80 51)" fill="none" stroke-width="6"/><ellipse cx="100" cy="64" rx="22" ry="11" transform="rotate(32 100 64)" fill="none" stroke-width="7"/><ellipse cx="120" cy="76" rx="20" ry="5" transform="rotate(32 120 76)" fill="none" stroke-width="6"/><ellipse cx="140" cy="88" rx="22" ry="11" transform="rotate(32 140 88)" fill="none" stroke-width="7"/><ellipse cx="160" cy="100" rx="20" ry="5" transform="rotate(32 160 100)" fill="none" stroke-width="6"/><ellipse cx="180" cy="113" rx="22" ry="11" transform="rotate(32 180 113)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="137" rx="22" ry="11" transform="rotate(32 220 137)" fill="none" stroke-width="7"/><ellipse cx="240" cy="150" rx="20" ry="5" transform="rotate(32 240 150)" fill="none" stroke-width="6"/><ellipse cx="260" cy="162" rx="22" ry="11" transform="rotate(32 260 162)" fill="none" stroke-width="7"/><ellipse cx="280" cy="174" rx="20" ry="5" transform="rotate(32 280 174)" fill="none" stroke-width="6"/><ellipse cx="300" cy="186" rx="22" ry="11" transform="rotate(32 300 186)" fill="none" stroke-width="7"/><ellipse cx="320" cy="199" rx="20" ry="5" transform="rotate(32 320 199)" fill="none" stroke-width="6"/><ellipse cx="340" cy="211" rx="22" ry="11" transform="rotate(32 340 211)" fill="none" stroke-width="7"/><ellipse cx="360" cy="223" rx="20" ry="5" transform="rotate(32 360 223)" fill="none" stroke-width="6"/><ellipse cx="380" cy="235" rx="22" ry="11" transform="rotate(32 380 235)" fill="none" stroke-width="7"/><ellipse cx="400" cy="248" rx="20" ry="5" transform="rotate(32 400 248)" fill="none" stroke-width="6"/><ellipse cx="420" cy="260" rx="22" ry="11" transform="rotate(32 420 260)" fill="none" stroke-width="7"/><ellipse cx="-20" cy="260" rx="22" ry="11" transform="rotate(-32 -20 260)" fill="none" stroke-width="7"/><ellipse cx="0" cy="248" rx="20" ry="5" transform="rotate(-32 0 248)" fill="none" stroke-width="6"/><ellipse cx="20" cy="235" rx="22" ry="11" transform="rotate(-32 20 235)" fill="none" stroke-width="7"/><ellipse cx="40" cy="223" rx="20" ry="5" transform="rotate(-32 40 223)" fill="none" stroke-width="6"/><ellipse cx="60" cy="211" rx="22" ry="11" transform="rotate(-32 60 211)" fill="none" stroke-width="7"/><ellipse cx="80" cy="199" rx="20" ry="5" transform="rotate(-32 80 199)" fill="none" stroke-width="6"/><ellipse cx="100" cy="186" rx="22" ry="11" transform="rotate(-32 100 186)" fill="none" stroke-width="7"/><ellipse cx="120" cy="174" rx="20" ry="5" transform="rotate(-32 120 174)" fill="none" stroke-width="6"/><ellipse cx="140" cy="162" rx="22" ry="11" transform="rotate(-32 140 162)" fill="none" stroke-width="7"/><ellipse cx="160" cy="150" rx="20" ry="5" transform="rotate(-32 160 150)" fill="none" stroke-width="6"/><ellipse cx="180" cy="137" rx="22" ry="11" transform="rotate(-32 180 137)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(-32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="113" rx="22" ry="11" transform="rotate(-32 220 113)" fill="none" stroke-width="7"/><ellipse cx="240" cy="100" rx="20" ry="5" transform="rotate(-32 240 100)" fill="none" stroke-width="6"/><ellipse cx="260" cy="88" rx="22" ry="11" transform="rotate(-32 260 88)" fill="none" stroke-width="7"/><ellipse cx="280" cy="76" rx="20" ry="5" transform="rotate(-32 280 76)" fill="none" stroke-width="6"/><ellipse cx="300" cy="64" rx="22" ry="11" transform="rotate(-32 300 64)" fill="none" stroke-width="7"/><ellipse cx="320" cy="51" rx="20" ry="5" transform="rotate(-32 320 51)" fill="none" stroke-width="6"/><ellipse cx="340" cy="39" rx="22" ry="11" transform="rotate(-32 340 39)" fill="none" stroke-width="7"/><ellipse cx="360" cy="27" rx="20" ry="5" transform="rotate(-32 360 27)" fill="none" stroke-width="6"/><ellipse cx="380" cy="15" rx="22" ry="11" transform="rotate(-32 380 15)" fill="none" stroke-width="7"/><ellipse cx="400" cy="2" rx="20" ry="5" transform="rotate(-32 400 2)" fill="none" stroke-width="6"/><ellipse cx="420" cy="-10" rx="22" ry="11" transform="rotate(-32 420 -10)" fill="none" stroke-width="7"/></g>
+<g class="pad" transform="translate(200 132)"><path d="M-26 -18 V-38 A26 26 0 0 1 26 -38 V-18" fill="none" stroke-width="10" class="shk"/><rect x="-44" y="-20" width="88" height="70" rx="12" class="bdy"/><circle cx="0" cy="8" r="9" fill="#151922"/><rect x="-4" y="10" width="8" height="20" rx="3" fill="#151922"/></g></svg></div>
+<div class="cb"><p class="cn">คอร์สที่ 2</p><h3>&nbsp;</h3><p class="cs msg">ล็อกอยู่</p></div>
+</button>
+<button type="button" class="course locked" data-lock aria-label="คอร์สที่ 3 ล็อกอยู่">
+<div class="cv chk"><svg viewBox="0 0 400 250" aria-hidden="true"><g class="chn" stroke="#7A86A3"><ellipse cx="-20" cy="-10" rx="22" ry="11" transform="rotate(32 -20 -10)" fill="none" stroke-width="7"/><ellipse cx="0" cy="2" rx="20" ry="5" transform="rotate(32 0 2)" fill="none" stroke-width="6"/><ellipse cx="20" cy="15" rx="22" ry="11" transform="rotate(32 20 15)" fill="none" stroke-width="7"/><ellipse cx="40" cy="27" rx="20" ry="5" transform="rotate(32 40 27)" fill="none" stroke-width="6"/><ellipse cx="60" cy="39" rx="22" ry="11" transform="rotate(32 60 39)" fill="none" stroke-width="7"/><ellipse cx="80" cy="51" rx="20" ry="5" transform="rotate(32 80 51)" fill="none" stroke-width="6"/><ellipse cx="100" cy="64" rx="22" ry="11" transform="rotate(32 100 64)" fill="none" stroke-width="7"/><ellipse cx="120" cy="76" rx="20" ry="5" transform="rotate(32 120 76)" fill="none" stroke-width="6"/><ellipse cx="140" cy="88" rx="22" ry="11" transform="rotate(32 140 88)" fill="none" stroke-width="7"/><ellipse cx="160" cy="100" rx="20" ry="5" transform="rotate(32 160 100)" fill="none" stroke-width="6"/><ellipse cx="180" cy="113" rx="22" ry="11" transform="rotate(32 180 113)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="137" rx="22" ry="11" transform="rotate(32 220 137)" fill="none" stroke-width="7"/><ellipse cx="240" cy="150" rx="20" ry="5" transform="rotate(32 240 150)" fill="none" stroke-width="6"/><ellipse cx="260" cy="162" rx="22" ry="11" transform="rotate(32 260 162)" fill="none" stroke-width="7"/><ellipse cx="280" cy="174" rx="20" ry="5" transform="rotate(32 280 174)" fill="none" stroke-width="6"/><ellipse cx="300" cy="186" rx="22" ry="11" transform="rotate(32 300 186)" fill="none" stroke-width="7"/><ellipse cx="320" cy="199" rx="20" ry="5" transform="rotate(32 320 199)" fill="none" stroke-width="6"/><ellipse cx="340" cy="211" rx="22" ry="11" transform="rotate(32 340 211)" fill="none" stroke-width="7"/><ellipse cx="360" cy="223" rx="20" ry="5" transform="rotate(32 360 223)" fill="none" stroke-width="6"/><ellipse cx="380" cy="235" rx="22" ry="11" transform="rotate(32 380 235)" fill="none" stroke-width="7"/><ellipse cx="400" cy="248" rx="20" ry="5" transform="rotate(32 400 248)" fill="none" stroke-width="6"/><ellipse cx="420" cy="260" rx="22" ry="11" transform="rotate(32 420 260)" fill="none" stroke-width="7"/><ellipse cx="-20" cy="260" rx="22" ry="11" transform="rotate(-32 -20 260)" fill="none" stroke-width="7"/><ellipse cx="0" cy="248" rx="20" ry="5" transform="rotate(-32 0 248)" fill="none" stroke-width="6"/><ellipse cx="20" cy="235" rx="22" ry="11" transform="rotate(-32 20 235)" fill="none" stroke-width="7"/><ellipse cx="40" cy="223" rx="20" ry="5" transform="rotate(-32 40 223)" fill="none" stroke-width="6"/><ellipse cx="60" cy="211" rx="22" ry="11" transform="rotate(-32 60 211)" fill="none" stroke-width="7"/><ellipse cx="80" cy="199" rx="20" ry="5" transform="rotate(-32 80 199)" fill="none" stroke-width="6"/><ellipse cx="100" cy="186" rx="22" ry="11" transform="rotate(-32 100 186)" fill="none" stroke-width="7"/><ellipse cx="120" cy="174" rx="20" ry="5" transform="rotate(-32 120 174)" fill="none" stroke-width="6"/><ellipse cx="140" cy="162" rx="22" ry="11" transform="rotate(-32 140 162)" fill="none" stroke-width="7"/><ellipse cx="160" cy="150" rx="20" ry="5" transform="rotate(-32 160 150)" fill="none" stroke-width="6"/><ellipse cx="180" cy="137" rx="22" ry="11" transform="rotate(-32 180 137)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(-32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="113" rx="22" ry="11" transform="rotate(-32 220 113)" fill="none" stroke-width="7"/><ellipse cx="240" cy="100" rx="20" ry="5" transform="rotate(-32 240 100)" fill="none" stroke-width="6"/><ellipse cx="260" cy="88" rx="22" ry="11" transform="rotate(-32 260 88)" fill="none" stroke-width="7"/><ellipse cx="280" cy="76" rx="20" ry="5" transform="rotate(-32 280 76)" fill="none" stroke-width="6"/><ellipse cx="300" cy="64" rx="22" ry="11" transform="rotate(-32 300 64)" fill="none" stroke-width="7"/><ellipse cx="320" cy="51" rx="20" ry="5" transform="rotate(-32 320 51)" fill="none" stroke-width="6"/><ellipse cx="340" cy="39" rx="22" ry="11" transform="rotate(-32 340 39)" fill="none" stroke-width="7"/><ellipse cx="360" cy="27" rx="20" ry="5" transform="rotate(-32 360 27)" fill="none" stroke-width="6"/><ellipse cx="380" cy="15" rx="22" ry="11" transform="rotate(-32 380 15)" fill="none" stroke-width="7"/><ellipse cx="400" cy="2" rx="20" ry="5" transform="rotate(-32 400 2)" fill="none" stroke-width="6"/><ellipse cx="420" cy="-10" rx="22" ry="11" transform="rotate(-32 420 -10)" fill="none" stroke-width="7"/></g>
+<g class="pad" transform="translate(200 132)"><path d="M-26 -18 V-38 A26 26 0 0 1 26 -38 V-18" fill="none" stroke-width="10" class="shk"/><rect x="-44" y="-20" width="88" height="70" rx="12" class="bdy"/><circle cx="0" cy="8" r="9" fill="#151922"/><rect x="-4" y="10" width="8" height="20" rx="3" fill="#151922"/></g></svg></div>
+<div class="cb"><p class="cn">คอร์สที่ 3</p><h3>&nbsp;</h3><p class="cs msg">ล็อกอยู่</p></div>
+</button>
+</div>
+</div>
+</section>
+
+<section class="band" id="about">
+<div class="wrap">
+<div class="sec-head"><h2>เกี่ยวกับคอร์ส</h2></div>
+<div class="about">
+<div><h3>เหมาะกับใคร</h3><p>ผู้เริ่มต้นที่อยากทำโปสเตอร์ ปก หรือภาพโซเชียลเอง และคนที่ใช้ Photoshop ได้บ้างแต่อยากทำงานให้เป็นระบบ</p></div>
+<div><h3>ต้องเตรียมอะไร</h3><p>Adobe Photoshop รุ่นใหม่ (CC) บน Windows หรือ Mac และเมาส์ จะช่วยให้ใช้ Pen Tool ง่ายขึ้น</p></div>
+<div><h3>หลักที่ใช้ทั้งคอร์ส</h3><p>ทำงานแบบแก้กลับได้เสมอ ใช้ Mask แทนยางลบ ใช้ Smart Object แทนการย่อขยายภาพตรง ๆ และตั้งชื่อเลเยอร์ทุกครั้ง</p></div>
+</div>
+</div>
+</section>
+<section class="band" style="background:#151922;color:#EEF1F6;text-align:center">
+<div class="wrap" style="display:grid;gap:18px;justify-items:center">
+<h2>พร้อมเริ่มเรียนหรือยัง</h2>
+<p style="color:#B7C0D1">7 บทเรียน ภาพประกอบ คีย์ลัด และงานท้ายบท อยู่ในห้องเรียน</p>
+<button type="button" class="btn" data-enter style="background:#31A8FF;border-color:#31A8FF;color:#151922">เข้าสู่ห้องเรียน →</button>
+</div>
+</section>
+</div>
+</main>
+
+<div id="wipe" aria-hidden="true"><div class="wl"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#151922"/><polygon points="16,17 26,21 16,25 6,21" fill="#0A5FA3"/><polygon points="16,12 26,16 16,20 6,16" fill="#FF9A3C"/><polygon points="16,7 26,11 16,15 6,11" fill="#31A8FF"/></svg><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
+<footer class="band"><div class="wrap"><span>ห้องเรียน Photoshop · ส่วนที่ 1: พื้นฐาน</span><a href="#home">กลับขึ้นด้านบน</a></div></footer>
+
+<script>
+{
+const DECK='https://claude.ai/artifact/5qnQYZyTVyERtu5fYqjad4';
+const D='#151922',B='#31A8FF',O='#FF9A3C',P='#222836';
+const art=[
+`<rect width="640" height="360" fill="${D}"/><rect x="0" y="0" width="640" height="26" fill="#2A3142"/><rect x="0" y="26" width="640" height="30" fill="${P}"/><rect x="0" y="56" width="40" height="304" fill="${P}"/>${[0,1,2,3,4,5,6].map(i=>`<rect x="10" y="${68+i*34}" width="20" height="20" rx="4" fill="${i?'#3A4257':B}"/>`).join('')}<rect x="470" y="56" width="170" height="304" fill="${P}"/>${[0,1,2].map(i=>`<rect x="480" y="${200+i*44}" width="150" height="36" rx="5" fill="${i?'#2C3344':'#0A5FA3'}"/>`).join('')}<rect x="120" y="96" width="270" height="220" fill="${O}"/><circle cx="320" cy="160" r="30" fill="#FFE3A3"/>`,
+`<rect width="640" height="360" fill="#0B0D12"/><g style="mix-blend-mode:screen"><circle cx="250" cy="150" r="85" fill="#FF2A2A"/><circle cx="330" cy="150" r="85" fill="#22DD44"/><circle cx="290" cy="220" r="85" fill="#2A5BFF"/></g><rect x="430" y="70" width="160" height="100" rx="8" fill="#F3F1EA"/><text x="510" y="130" text-anchor="middle" font-family="Kanit" font-size="34" font-weight="700" fill="${D}">PSD</text><rect x="430" y="190" width="75" height="90" rx="8" fill="#F3F1EA"/><text x="467" y="245" text-anchor="middle" font-family="Kanit" font-size="22" font-weight="700" fill="#0A5FA3">PNG</text><rect x="515" y="190" width="75" height="90" rx="8" fill="#F3F1EA"/><text x="552" y="245" text-anchor="middle" font-family="Kanit" font-size="22" font-weight="700" fill="#0A5FA3">JPG</text>`,
+`<rect width="640" height="360" fill="${D}"/><rect x="190" y="90" width="260" height="180" fill="none" stroke="#5B6680" stroke-width="2" stroke-dasharray="7 7"/><g transform="rotate(-10 320 180)"><rect x="180" y="80" width="280" height="200" fill="#0A5FA3"/><circle cx="390" cy="140" r="28" fill="#FFE3A3"/>${[[170,70],[310,70],[450,70],[170,170],[450,170],[170,270],[310,270],[450,270]].map(([x,y])=>`<rect x="${x}" y="${y}" width="20" height="20" fill="${D}" stroke="#EEF1F6" stroke-width="3"/>`).join('')}</g><path d="M490 60 A50 50 0 0 1 540 110" fill="none" stroke="${O}" stroke-width="5"/><polygon points="540,126 530,106 550,106" fill="${O}"/>`,
+`<rect width="640" height="360" fill="${D}"/><polygon points="320,220 520,290 320,360 120,290" fill="#0A5FA3"/><polygon points="320,140 520,210 320,280 120,210" fill="${P}" fill-opacity=".9" stroke="#46506A" stroke-width="2"/><ellipse cx="320" cy="210" rx="100" ry="34" fill="${O}"/><polygon points="320,50 520,120 320,190 120,120" fill="${B}" fill-opacity=".15" stroke="#46506A" stroke-width="2"/><polygon points="240,120 320,92 410,124 330,152" fill="#EEF1F6"/>`,
+`<rect width="640" height="360" fill="${D}"/>${(()=>{let s='';for(let i=0;i<6;i++)for(let j=0;j<6;j++){const x=i*36+30,y=j*36+70,d=Math.hypot(x+18-138,y+18-178);if(d<100)s+=`<rect x="${x}" y="${y}" width="36" height="36" fill="${d<70?O:'#8F5E33'}"/>`}return s})()}<circle cx="470" cy="178" r="100" fill="${O}"/><text x="138" y="320" text-anchor="middle" font-family="Kanit" font-size="22" fill="#B7C0D1">เลเยอร์ปกติ</text><text x="470" y="320" text-anchor="middle" font-family="Kanit" font-size="22" fill="${B}">Smart Object</text>`,
+`<rect width="640" height="360" fill="#E6E2D6"/><path d="M290 30 L350 30 L350 100 C350 130 420 130 420 170 L420 340 L220 340 L220 170 C220 130 290 130 290 100 Z" fill="#2F7D6A" stroke="#0A5FA3" stroke-width="3"/><g stroke="${D}" stroke-width="2"><line x1="350" y1="100" x2="350" y2="130"/><line x1="420" y1="170" x2="420" y2="130"/></g><g fill="${D}"><circle cx="350" cy="130" r="6"/><circle cx="420" cy="130" r="6"/></g>${[[290,30],[350,30],[350,100],[420,170],[420,340],[220,340],[220,170],[290,100]].map(([x,y])=>`<rect x="${x-8}" y="${y-8}" width="16" height="16" fill="#FBFAF6" stroke="#0A5FA3" stroke-width="3"/>`).join('')}`,
+`<rect width="640" height="360" fill="${D}"/><text x="70" y="200" font-family="Kanit" font-size="120" font-weight="600" fill="#5B6680" letter-spacing="30">AV</text><text x="360" y="200" font-family="Kanit" font-size="120" font-weight="600" fill="#EEF1F6" letter-spacing="-14">AV</text><text x="70" y="260" font-family="Kanit" font-size="24" fill="#B7C0D1">ก่อน Kerning</text><text x="360" y="260" font-family="Kanit" font-size="24" fill="${B}">หลัง Kerning</text>`,
+`<rect width="640" height="360" fill="#0A5FA3"/><rect x="230" y="20" width="180" height="320" rx="10" fill="${D}"/><text x="320" y="90" text-anchor="middle" font-family="Kanit" font-size="40" font-weight="700" fill="${O}">SUMMER</text><circle cx="320" cy="170" r="32" fill="#F2C9A0"/><path d="M260 290 C260 230 285 210 320 210 C355 210 380 230 380 290 Z" fill="${O}"/><text x="320" y="320" text-anchor="middle" font-family="Kanit" font-size="16" fill="#EEF1F6" letter-spacing="3">MUSIC FESTIVAL</text>`
+];
+const L=[
+{t:'หน้าจอ แผง และการตั้งค่าไฟล์',s:[3,5],i:'รู้จักส่วนต่าง ๆ ของหน้าจอ และตั้งไฟล์ให้ถูกกับงานพิมพ์หรืองานออนไลน์ตั้งแต่เริ่ม',p:['<b>Menu Bar</b> รวมคำสั่งทั้งหมด · <b>Options Bar</b> ตัวเลือกของเครื่องมือที่ใช้อยู่ · <b>Toolbar</b> กดค้างเพื่อดูเครื่องมือที่ซ่อน · <b>Canvas</b> พื้นที่ทำงาน · <b>Panels</b> แผงควบคุม','แผงที่ใช้บ่อย: Layers, Properties, Adjustments, Character, History, Color/Swatches เปิดได้จากเมนู Window','หน้าจอรก: Window › Workspace › Reset Essentials','<b>งานพิมพ์:</b> 300 PPI, CMYK, หน่วยมิลลิเมตร, เผื่อตัดตก (Bleed) 3 mm ทุกด้าน · A4 = 2480×3508 px','<b>งานเว็บ/โซเชียล:</b> 72 PPI, RGB, หน่วยพิกเซล เช่น 1920×1080 หรือโพสต์ 1080×1350 px · ดูที่จำนวนพิกเซลเป็นหลัก'],k:[['Ctrl+N','สร้างไฟล์ใหม่'],['F7','เปิด/ปิดแผง Layers'],['Tab','ซ่อน/แสดงแผงทั้งหมด'],['Space ค้าง','มือเลื่อนภาพ'],['Ctrl+0','ซูมพอดีจอ'],['Ctrl+Z','ย้อนกลับ']],e:['สร้างไฟล์ A4 สำหรับพิมพ์: 300 PPI, CMYK, Bleed 3 mm','สร้างไฟล์โพสต์ 1080×1350 px: 72 PPI, RGB','ลากแผงให้กระจาย แล้วคืนค่าด้วย Reset Essentials']},
+{t:'โหมดสี และชนิดไฟล์',s:[6,7],i:'เลือกโหมดสีให้ตรงกับปลายทาง และรู้ว่าควรเซฟไฟล์แบบไหนเมื่อไร',p:['<b>RGB</b> สีของแสง ยิ่งผสมยิ่งสว่าง ใช้กับจอ เว็บ โซเชียล วิดีโอ ช่วงสีกว้าง','<b>CMYK</b> สีของหมึก ยิ่งผสมยิ่งเข้ม ใช้กับสิ่งพิมพ์ ช่วงสีแคบกว่า สีสดจัดอาจหม่นลง','เปลี่ยนโหมดที่ Image › Mode · ดูสีก่อนพิมพ์ด้วย View › Proof Colors','<b>PSD</b> เก็บเลเยอร์ แก้ต่อได้ ไฟล์ใหญ่ · <b>PNG</b> พื้นโปร่งใส ไม่เสียคุณภาพ เหมาะกับโลโก้ ภาพตัดพื้น · <b>JPG</b> บีบอัด ไฟล์เล็ก ไม่มีพื้นโปร่งใส เหมาะกับภาพถ่าย','เซฟ PSD ไว้เสมอ แล้วค่อย File › Export › Export As เป็น PNG หรือ JPG'],k:[['Ctrl+Y','Proof Colors ดูสีงานพิมพ์'],['Ctrl+S','เซฟ'],['Ctrl+Shift+S','Save As'],['Ctrl+Alt+Shift+W','Export As']],e:['เปิดไฟล์ RGB ที่มีสีสด แล้วเปิด Proof Colors ดูว่าสีไหนหม่นลง','Export ภาพเดียวกันเป็น PNG และ JPG แล้วเทียบขนาดไฟล์กับพื้นหลัง']},
+{t:'เลือก ย้าย และ Free Transform',s:[8,9],i:'เลือกเฉพาะพื้นที่ที่ต้องการ แล้วย้าย ปรับขนาด หมุน หรือบิดรูปทรง',p:['<b>Move</b> ลากเพื่อย้าย ติ๊ก Auto-Select เพื่อคลิกเลือกเลเยอร์บนภาพ','<b>Marquee</b> เลือกสี่เหลี่ยม/วงรี · <b>Lasso</b> วาดเส้นเลือกเอง · <b>Object/Quick Selection</b> ให้ระบบหาขอบวัตถุ','กด Shift เพื่อเพิ่ม และ Alt เพื่อลบพื้นที่เลือก','Free Transform: ลากมุมปรับขนาดโดยคงสัดส่วน · Shift ยืดไม่คงสัดส่วน · Alt ขยายจากจุดกึ่งกลาง','เอาเมาส์ไว้นอกมุมเพื่อหมุน (Shift หมุนทีละ 15°) · Ctrl ลากมุมเพื่อบิด · คลิกขวาเพื่อ Skew, Perspective, Warp, Flip'],k:[['V','Move Tool'],['M','Marquee'],['L','Lasso'],['W','Object / Quick Selection'],['Ctrl+D','ยกเลิกการเลือก'],['Ctrl+Shift+I','กลับด้านการเลือก'],['Ctrl+T','Free Transform'],['Enter / Esc','ยืนยัน / ยกเลิกการแปลง']],e:['เลือกวงกลมด้วย Marquee + Shift แล้วกด Ctrl+J แยกเป็นเลเยอร์ใหม่','หมุนเลเยอร์ทีละ 15° แล้วลอง Warp ให้โค้ง']},
+{t:'Layers, Blend Mode และ Mask',s:[10,13],i:'จัดการเลเยอร์ให้เป็นระบบ ผสมภาพด้วย Blend Mode และซ่อนบางส่วนโดยไม่ลบจริง',p:['เลเยอร์ชั้นบนบังชั้นล่าง ลากขึ้นลงเพื่อเปลี่ยนลำดับ · รวมเป็น Group เพื่อจัดระเบียบ','<b>Opacity</b> ลดความทึบทั้งเลเยอร์ · <b>Fill</b> ไม่ลดความทึบของ Layer Style','Blend Mode: <b>Multiply</b> สีขาวหายไป ใช้ทำเงา · <b>Screen</b> สีดำหายไป ใช้ทำแสง · <b>Overlay</b> เทากลางหายไป ใช้ใส่เท็กซ์เจอร์','<b>Layer Mask</b> ขาว = แสดง · ดำ = ซ่อน · เทา = โปร่งบางส่วน พิกเซลจริงยังอยู่ครบ','<b>Clipping Mask</b> ภาพชั้นบนแสดงเฉพาะในรูปร่างของเลเยอร์ล่าง เช่น ใส่ภาพในตัวอักษร'],k:[['Ctrl+G','รวมเป็น Group'],['Ctrl+J','ทำสำเนาเลเยอร์'],['Ctrl+Shift+N','เลเยอร์ใหม่'],['B','Brush สำหรับระบายมาสก์'],['D','สีเริ่มต้น ดำ/ขาว'],['X','สลับสีหน้า/หลัง'],['Ctrl+Alt+G','Clipping Mask'],['Alt+คลิกเส้นคั่น','Clipping Mask']],e:['รวมภาพสองภาพด้วย Layer Mask + Gradient ให้ไล่จางเข้าหากัน','ใส่ภาพลงในคำพาดหัวด้วย Clipping Mask','วางภาพเท็กซ์เจอร์แล้วลอง Multiply, Screen, Overlay']},
+{t:'Smart Object',s:[14,14],i:'ห่อภาพให้จำข้อมูลต้นฉบับ ย่อขยายหรือใส่ฟิลเตอร์ได้โดยไม่ทำลายภาพ',p:['เลเยอร์ปกติย่อแล้วขยายกลับ ภาพจะแตกและเบลอถาวร · Smart Object ยังคมเท่าต้นฉบับ','แปลง: คลิกขวาที่เลเยอร์ › Convert to Smart Object · วางไฟล์ด้วย File › Place Embedded จะได้ Smart Object ทันที','ดับเบิลคลิกที่ไอคอนเลเยอร์เพื่อแก้ข้างใน เซฟแล้วภาพหลักอัปเดตเอง','ฟิลเตอร์ที่ใส่จะเป็น <b>Smart Filter</b> ปิด เปิด หรือแก้ค่าได้ภายหลัง','ข้อจำกัด: ระบายหรือลบตรง ๆ ไม่ได้ ต้องแก้ข้างใน หรือ Rasterize ก่อน'],k:[['คลิกขวา › Convert','แปลงเป็น Smart Object'],['ดับเบิลคลิกไอคอน','แก้เนื้อหาข้างใน']],e:['ทำสำเนาภาพ 2 ชุด ชุดหนึ่งแปลงเป็น Smart Object แล้วย่อ 20% ขยายกลับ เทียบความคม','ใส่ Gaussian Blur เป็น Smart Filter แล้วกลับไปแก้ค่า']},
+{t:'เลือกและตัดภาพ',s:[15,16],i:'ตัดวัตถุออกจากพื้นหลัง ด้วยวิธีเร็วสำหรับคน และวิธีแม่นยำสำหรับขอบแข็ง',p:['<b>Select › Subject</b> ระบบเลือกวัตถุหลักให้ในคลิกเดียว (หรือปุ่ม Select Subject บน Options Bar ของ Object Selection)','<b>Select and Mask</b> ใช้แปรง Refine Edge เกลี่ยขอบผม แล้วตั้ง Output To เป็น Layer Mask','<b>Pen Tool</b> ตั้งโหมด Path · คลิก = จุดมุม · คลิกลาก = จุดโค้ง · Alt+คลิกจุด = ตัดแฮนเดิล · คลิกจุดแรกเพื่อปิดเส้น','กด Ctrl+Enter แปลง Path เป็น Selection แล้วกด Add Mask','เลือกใช้: คน สัตว์ ผม → Select Subject · สินค้า ขวด รถ โลโก้ → Pen Tool'],k:[['Ctrl+Alt+R','Select and Mask'],['P','Pen Tool'],['Ctrl+Enter','Path เป็น Selection'],['Ctrl ค้าง','ย้ายจุดชั่วคราว'],['Alt+คลิกจุด','ตัดแฮนเดิล']],e:['ตัดภาพคนด้วย Select Subject + Select and Mask แล้ววางบนพื้นหลังใหม่','ตัดขวดหรือแก้วด้วย Pen Tool ใช้จุดให้น้อยที่สุด']},
+{t:'ตัวอักษร และ Layer Style',s:[17,18],i:'จัดตัวอักษรให้อ่านง่ายและสวย แล้วตกแต่งด้วยเอฟเฟกต์ที่แก้ได้ตลอด',p:['คลิก = Point Text บรรทัดเดียว · ลากกรอบ = Paragraph Text ตัดบรรทัดอัตโนมัติ','<b>Kerning</b> ระยะระหว่างอักษร 2 ตัว · <b>Tracking</b> ระยะทั้งคำ/ทั้งบรรทัด · <b>Leading</b> ระยะระหว่างบรรทัด วัดจากเส้นฐาน','พาดหัวขนาดใหญ่ควรปรับ Kerning ด้วยตา · ฟอนต์ไทยควรเผื่อ Leading ให้สระบนล่างไม่ชนกัน','<b>Layer Style</b> ดับเบิลคลิกพื้นที่ว่างข้างชื่อเลเยอร์ หรือปุ่ม fx: Drop Shadow, Stroke, Outer Glow, Gradient Overlay','Alt ลากไอคอน fx ไปเลเยอร์อื่นเพื่อคัดลอกสไตล์ · ใช้ทีละ 1–2 เอฟเฟกต์ต่อชิ้น'],k:[['T','Type Tool'],['Ctrl+Enter','ยืนยันข้อความ'],['Alt+← / →','Kerning / Tracking'],['Alt+↑ / ↓','Leading']],e:['จัดพาดหัว 2 บรรทัด ปรับ Kerning ทีละคู่ และ Leading ให้พอดี','ใส่ Stroke + Drop Shadow แล้วลองคัดลอกสไตล์ไปอีกเลเยอร์']},
+{t:'งานท้ายบท: โพสต์โปสเตอร์',s:[19,19],i:'โพสต์โปสเตอร์ 1 ชิ้นที่ใช้ครบทุกหัวข้อของส่วนที่ 1 ใช้เวลาประมาณ 60–90 นาที',p:['สร้างไฟล์ 1080×1350 px · 72 PPI · RGB','วางภาพพื้นหลังเป็น Smart Object แล้วจัดขนาดด้วย Ctrl+T','ตัดภาพคนด้วย Select Subject → Layer Mask','ใส่ภาพลงในคำพาดหัวด้วย Clipping Mask','เพิ่มเท็กซ์เจอร์ด้วย Blend Mode: Overlay','จัดตัวอักษร ปรับ Kerning / Leading ใส่ Drop Shadow','จัด Group ตั้งชื่อเลเยอร์ เซฟ PSD แล้ว Export เป็น JPG'],k:[],e:['ส่งงาน: ไฟล์ PSD + JPG','ตรวจว่ายังแก้ได้: ภาพเป็น Smart Object, ตัดด้วย Mask, ตัวอักษรยังเป็น Text Layer','ลองทำอีกเวอร์ชันสำหรับพิมพ์ A4 · 300 DPI · CMYK']}
+];
+const list=document.getElementById('list'),pane=document.getElementById('pane');
+let cur=0,dir=1;
+const fromHash=()=>{const m=location.hash.match(/^#lesson-(\d)$/);return m&&+m[1]>=1&&+m[1]<=L.length?+m[1]-1:null};
+const h=fromHash();if(h!==null)cur=h;else{try{const s=+localStorage.getItem('ps-lesson');if(s>=0&&s<L.length)cur=s}catch(e){}}
+const kb=s=>s.replace(/(Ctrl|Alt|Shift|Cmd)[^ ]*|^[A-Z]$|^F7$|^Tab$|^Space|^Enter|^Esc/g,m=>`<kbd>${m}</kbd>`);
+function render(){
+list.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="n">${i<7?i+1:'★'}</span><span>${l.t}</span></button>`).join('');
+const l=L[cur],last=cur===L.length-1;
+const sl=l.s[0]===l.s[1]?`สไลด์หน้า ${l.s[0]}`:`สไลด์หน้า ${l.s[0]}–${l.s[1]}`;
+pane.innerHTML=`<div><p class="meta">ส่วนที่ 1 · ${cur<7?'บทที่ '+(cur+1):'งานท้ายบท'}</p><h2>${l.t}</h2><p class="intro">${l.i}</p></div>
+<div class="art"><svg viewBox="0 0 640 360" role="img" aria-label="ภาพประกอบ ${l.t}">${art[cur]}</svg></div>
+<div class="slides"><span>ดูประกอบใน${sl}</span><a href="${DECK}#slide-${l.s[0]}">เปิดสไลด์ →</a></div>
+<div class="two"><div><h3>${last?'ขั้นตอน':'สาระสำคัญ'}</h3><${last?'ol':'ul'} class="pts">${l.p.map(x=>`<li>${x}</li>`).join('')}</${last?'ol':'ul'}></div>
+${l.k.length?`<div><h3>คีย์ลัด</h3><div class="keys">${l.k.map(([a,b])=>`<div><span>${kb(a)}</span><span>${b}</span></div>`).join('')}</div></div>`:'<div></div>'}</div>
+<div class="ex"><h3>${last?'ส่งงานและตรวจงาน':'ลองทำ'}</h3><ol>${l.e.map(x=>`<li>${x}</li>`).join('')}</ol></div>
+<div class="pager"><button type="button" id="prev" ${cur===0?'disabled':''}>← บทก่อนหน้า</button><button type="button" id="next" ${last?'disabled':''}>บทถัดไป →</button></div>`;
+pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
+}
+function go(i,scroll){dir=i>=cur?1:-1;cur=i;try{localStorage.setItem('ps-lesson',i)}catch(e){}render();if(scroll)document.getElementById('lessons').scrollIntoView()}
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});
+pane.addEventListener('click',e=>{if(e.target.id==='prev'&&cur>0)go(cur-1,true);if(e.target.id==='next'&&cur<L.length-1)go(cur+1,true)});
+document.querySelector('[data-go]').addEventListener('click',()=>go(7,true));
+addEventListener('hashchange',()=>{const x=fromHash();if(x!==null){show(true);go(x);document.getElementById('lessons').scrollIntoView()}});
+render();
+const vh=[document.getElementById('v-home'),document.getElementById('v-home2')],vc=document.getElementById('v-class');
+const CLS=['class','lessons','shortcuts','files'];
+function show(inClass){vc.hidden=!inClass;vh.forEach(v=>v.hidden=inClass);document.body.classList.toggle('in',inClass)}
+const RM=matchMedia('(prefers-reduced-motion: reduce)');
+const W=document.getElementById('wipe'),WT=document.getElementById('wtxt');
+let busy=false;
+function wipe(txt,back,fn){
+if(RM.matches||!W.animate){fn();return}
+if(busy)return;busy=true;WT.textContent=txt;
+const a=back?['inset(0 0 0 100%)','inset(0 0 0 0)']:['inset(0 100% 0 0)','inset(0 0 0 0)'];
+const b=back?['inset(0 0 0 0)','inset(0 100% 0 0)']:['inset(0 0 0 0)','inset(0 0 0 100%)'];
+W.animate({clipPath:a},{duration:380,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished.then(()=>{
+fn();const v=back?vh[0]:vc;v.classList.remove('view-in');void v.offsetWidth;v.classList.add('view-in');
+return new Promise(r=>setTimeout(r,180))}).then(()=>W.animate({clipPath:b},{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished).then(()=>{busy=false;reveal()})}
+function enter(){wipe('เข้าสู่ห้องเรียน',false,()=>{show(true);history.replaceState(null,'','#class');scrollTo(0,0)})}
+function leave(){wipe('กลับหน้าแรก',true,()=>{show(false);history.replaceState(null,'','#home');scrollTo(0,0)})}
+document.querySelector('.slidebtn').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>b.classList.remove('bounce'),650)});
+document.querySelectorAll('[data-lock]').forEach(c=>{let t;c.addEventListener('click',()=>{const m=c.querySelector('.msg');c.classList.remove('no');void c.offsetWidth;c.classList.add('no');m.textContent='คอร์สนี้ยังล็อกอยู่';clearTimeout(t);t=setTimeout(()=>{c.classList.remove('no');m.textContent='ล็อกอยู่'},1400)})});
+document.querySelectorAll('[data-enter]').forEach(b=>b.addEventListener('click',enter));
+document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();leave()}));
+const hv=location.hash.slice(1);show(CLS.includes(hv)||/^lesson-\d$/.test(hv));
+document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.navbtn,.list button,.pager button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
+let io=null;
+function reveal(){if(RM.matches||!('IntersectionObserver' in window))return;if(!io)io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('.sec-head,.file,.about>div,.search,.course').forEach((el,i)=>{if(el.classList.contains('seen')||el.offsetParent===null)return;el.classList.add('rv');el.style.transitionDelay=(el.matches('.file,.about>div,.course')?(i%3)*90:0)+'ms';io.observe(el)})}
+reveal();
+const all=L.flatMap((l,i)=>l.k.map(([a,b])=>({a,b,l:i+1,t:l.t})));
+const kt=document.getElementById('kt'),q=document.getElementById('q'),qn=document.getElementById('qn');
+function table(){const v=q.value.trim().toLowerCase();const r=all.filter(x=>!v||(x.a+' '+x.b+' '+x.t).toLowerCase().includes(v));
+kt.innerHTML=r.length?r.map(x=>`<tr><td>${kb(x.a)}</td><td>${x.b}</td><td>บทที่ ${x.l}</td></tr>`).join(''):`<tr><td colspan="3" class="empty">ไม่พบคีย์ลัดที่ค้นหา</td></tr>`;
+qn.textContent=`${r.length} รายการ`}
+q.addEventListener('input',table);table();
+}
+</script>
+</body>
+</html>
