@@ -433,6 +433,8 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 .dcol.pz{cursor:default}
 .pz .p2btn[disabled]{cursor:not-allowed;opacity:.65}
 .pz .chainfx{display:none}
+
+.duo.entered .dcol{animation:none!important}
 </style>
 </head>
 <body>
@@ -679,6 +681,8 @@ lb.addEventListener('click',e=>{if(e.target===lb)close()});
 document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')close();if(e.key==='ArrowLeft')show(k-1);if(e.key==='ArrowRight')show(k+1)});
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(k+(d<0?1:-1));sx=null});
 }
+
+{const d=document.querySelector('.duo');if(d){const f=()=>d.classList.add('entered');setTimeout(f,1400);d.addEventListener('pointerdown',f,{once:true})}}
 </script>
 </body>
 </html>
