@@ -73,7 +73,7 @@ kbd{font-family:Consolas,'Courier New',monospace;font-weight:700;font-size:.88em
 .course.no .chn{stroke:#E5484D}.course.no .pad .shk{stroke:#E5484D}.course.no .pad .bdy{fill:#E5484D}
 .course.no .cs{color:#E5484D}
 .course.no .cv::after{background:rgba(229,72,77,.18)}
-@media(max-width:860px){.courses{grid-template-columns:minmax(0,1fr)}}
+
 @media(prefers-reduced-motion:no-preference){
 .course{transition:transform .2s ease,border-color .2s,box-shadow .2s}
 .course.open:hover{transform:translateY(-4px)}
@@ -186,6 +186,32 @@ table{font-size:15px}thead{display:none}tr{display:grid;padding:8px 0;border-bot
 .ants{animation:ants 1s linear infinite}@keyframes ants{to{stroke-dashoffset:-21}}
 .view-in{animation:vin .5s cubic-bezier(.2,.8,.2,1)}@keyframes vin{from{opacity:0;transform:translateY(16px)}}
 tbody tr{animation:up .3s ease both}
+}
+
+/* responsive: tablet + mobile */
+.navbtn{white-space:nowrap}
+@media(max-width:860px){
+.list{padding:10px}
+.list h3{padding:2px 6px 8px}
+#list{display:flex;gap:8px;overflow-x:auto;scroll-snap-type:x proximity;padding-bottom:4px;scrollbar-width:thin}
+.list button{flex:0 0 auto;width:auto;white-space:nowrap;scroll-snap-align:start;border:1px solid var(--line)}
+.list button[aria-current=true]{border-color:transparent}
+.courses{gap:16px}
+.cb{padding:14px 16px 18px}
+}
+@media(max-width:600px){
+.top .wrap{gap:10px 16px;min-height:56px;padding-top:6px;padding-bottom:6px}
+.brand{font-size:17px}
+body:not(.in) .nav{width:auto;margin-left:auto}
+.hm a{display:none}
+.cls .navbtn{order:-1;margin-right:4px;flex:none}
+.hero{padding-top:8px}
+.courses{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 calc(-1*max(5vw,16px));padding:4px max(5vw,16px) 12px;scroll-padding-inline:max(5vw,16px)}
+.course{flex:0 0 78%;scroll-snap-align:start}
+.slidebtn{width:100%;justify-content:center}
+tr{grid-template-columns:minmax(0,42%) minmax(0,1fr);column-gap:10px;align-items:baseline}
+td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
+.feat{margin-top:-8px}
 }
 </style>
 </head>
@@ -341,6 +367,7 @@ pane.innerHTML=`<div><p class="meta">ส่วนที่ 1 · ${cur<7?'บท�
 ${l.k.length?`<div><h3>คีย์ลัด</h3><div class="keys">${l.k.map(([a,b])=>`<div><span>${kb(a)}</span><span>${b}</span></div>`).join('')}</div></div>`:'<div></div>'}</div>
 <div class="ex"><h3>${last?'ส่งงานและตรวจงาน':'ลองทำ'}</h3><ol>${l.e.map(x=>`<li>${x}</li>`).join('')}</ol></div>
 <div class="pager"><button type="button" id="prev" ${cur===0?'disabled':''}>← บทก่อนหน้า</button><button type="button" id="next" ${last?'disabled':''}>บทถัดไป →</button></div>`;
+if(innerWidth<=860&&list.scrollWidth>list.clientWidth){const a=list.querySelector('[aria-current=true]');if(a)list.scrollTo({left:a.getBoundingClientRect().left-list.getBoundingClientRect().left+list.scrollLeft-12,behavior:'smooth'})}
 pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
 }
 function go(i,scroll){dir=i>=cur?1:-1;cur=i;try{localStorage.setItem('ps-lesson',i)}catch(e){}render();if(scroll)document.getElementById('lessons').scrollIntoView()}
