@@ -586,20 +586,13 @@ html.cc .cur{display:block}
 .cur.lockc .cr{border-color:#E5484D;background:rgba(229,72,77,.12)}
 .cur.tip .ct2{opacity:1}
 .cur.down .cr{transform:scale(.8)}
-html.inv{filter:invert(1) hue-rotate(180deg)}
-html{transition:filter .5s ease}
 .etoast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,140px);background:#F49424;color:#0A0A0A;font-family:'Kanit',sans-serif;font-weight:600;font-size:16px;padding:12px 20px;border-radius:14px;box-shadow:0 20px 40px -18px #000;transition:transform .45s cubic-bezier(.3,1.5,.5,1);max-width:calc(100vw - 32px);text-align:center}
 .etoast.show{transform:translate(-50%,0)}
-.brand{position:relative}
-.ftf{position:absolute;inset:-8px;border:1.5px dashed #F49424;pointer-events:none;display:none}
-.ftf i{position:absolute;width:9px;height:9px;background:#0A0A0A;border:1.5px solid #F49424}
-.ftf i:nth-child(1){left:-5px;top:-5px}.ftf i:nth-child(2){left:calc(50% - 5px);top:-5px}.ftf i:nth-child(3){right:-5px;top:-5px}.ftf i:nth-child(4){right:-5px;top:calc(50% - 5px)}.ftf i:nth-child(5){right:-5px;bottom:-5px}.ftf i:nth-child(6){left:calc(50% - 5px);bottom:-5px}.ftf i:nth-child(7){left:-5px;bottom:-5px}.ftf i:nth-child(8){left:-5px;top:calc(50% - 5px)}
-.brand.ft .ftf{display:block}
-.brand.ft .blogo{cursor:grab}
-.blogo{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
-.brand.ft .blogo{transition:none}
-.hintk kbd{font-family:Consolas,monospace;font-size:12px;border:1px solid #3D3D3D;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:#F49424}
-@media(prefers-reduced-motion:reduce){html{transition:none}.tilt{transition:none}}
+@media(prefers-reduced-motion:reduce){.tilt{transition:none}}
+
+/* eyedropper on covers */
+.ct2 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #0A0A0A;vertical-align:-1px;margin-right:6px}
+.cur.drop .cr{width:44px;height:44px;margin:-22px 0 0 -22px;border-width:6px;border-color:var(--pick,#F49424);background:none}
 </style>
 </head>
 <body>
@@ -827,7 +820,7 @@ html{transition:filter .5s ease}
 <button type="button" class="lbn lbnx" id="lbN" aria-label="รูปถัดไป">›</button>
 </div>
 <div id="wipe" aria-hidden="true"><div class="wl"><img src="logo-b.png" alt="" style="height:64px;width:auto"><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
-<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69 · <span class="hintk">ลองกด <kbd>Ctrl+I</kbd> <kbd>Ctrl+Z</kbd> หรือดับเบิลคลิกโลโก้</span></span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
+<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
 
 <script>
 {
@@ -965,25 +958,18 @@ else if(t.closest('a,button,[data-enter],label,.tool,.rdot')){c.classList.add('l
 addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>c.classList.remove('down'));
 document.addEventListener('pointerleave',()=>{mx=my=-99});
 (function loop(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})()}
-/* 3) easter eggs */
-const inField=e=>e.target.closest('input,textarea,[contenteditable]');
-document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||inField(e))return;const k=e.key.toLowerCase();
-if(k==='i'){e.preventDefault();const on=document.documentElement.classList.toggle('inv');toast(on?'🌗 Invert! (Ctrl+I) กดอีกทีเพื่อกลับ':'กลับเป็นปกติแล้ว ✓')}
-else if(k==='z'&&!e.shiftKey){e.preventDefault();toast('😆 ย้อนกลับไม่ได้นะ นี่เว็บ ไม่ใช่ Photoshop')}});
-const br=document.querySelector('.brand'),lg=br&&br.querySelector('.blogo');
-if(br&&lg){const f=document.createElement('span');f.className='ftf';f.setAttribute('aria-hidden','true');f.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';br.appendChild(f);
-let ang=0,sc=1,drag=null;
-const apply=()=>{lg.style.transform=`rotate(${ang}deg) scale(${sc})`};
-const exit=()=>{br.classList.remove('ft');ang=0;sc=1;apply();document.removeEventListener('pointerdown',outside,true)};
-const outside=e=>{if(!br.contains(e.target))exit()};
-br.addEventListener('dblclick',e=>{e.preventDefault();if(br.classList.contains('ft'))return exit();br.classList.add('ft');toast('Free Transform! ลากหมุน · หมุนล้อเมาส์ย่อขยาย · Enter/Esc ออก');setTimeout(()=>document.addEventListener('pointerdown',outside,true),0)});
-br.addEventListener('click',e=>{if(br.classList.contains('ft')){e.preventDefault();e.stopImmediatePropagation()}},true);
-lg.addEventListener('pointerdown',e=>{if(!br.classList.contains('ft'))return;e.preventDefault();const r=lg.getBoundingClientRect();drag={cx:r.left+r.width/2,cy:r.top+r.height/2,a0:Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI-ang};lg.setPointerCapture(e.pointerId)});
-lg.addEventListener('pointermove',e=>{if(!drag)return;let a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)*180/Math.PI-drag.a0;if(e.shiftKey)a=Math.round(a/15)*15;ang=a;apply()});
-lg.addEventListener('pointerup',()=>{drag=null});
-br.addEventListener('wheel',e=>{if(!br.classList.contains('ft'))return;e.preventDefault();sc=Math.min(2.5,Math.max(.5,sc-e.deltaY*.001));apply()},{passive:false});
-document.addEventListener('keydown',e=>{if(br.classList.contains('ft')&&(e.key==='Escape'||e.key==='Enter'))exit()})}
+
 }
+
+/* 3) eyedropper: hover a cover to read its colour */
+{const FINE=matchMedia('(hover:hover) and (pointer:fine)').matches,c=document.getElementById('cur');
+if(FINE&&c&&document.documentElement.classList.contains('cc')){const tt=c.querySelector('.ct2'),cache=new WeakMap();
+const sample=img=>{if(cache.has(img))return cache.get(img);let d=null;try{if(img.complete&&img.naturalWidth){const cv=document.createElement('canvas');cv.width=cv.height=120;const x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(img,0,0,120,120);d=x.getImageData(0,0,120,120).data}}catch(e){d=null}if(d)cache.set(img,d);return d};
+const hex=(r,g,b)=>'#'+[r,g,b].map(v=>v.toString(16).padStart(2,'0')).join('').toUpperCase();
+addEventListener('pointermove',e=>{const fig=e.target.closest('.f2cv,.dcol .poster');if(!fig){c.classList.remove('drop');return}
+const img=fig.querySelector('img');const d=img&&sample(img);if(!d)return;const r=img.getBoundingClientRect();
+const px=Math.min(119,Math.max(0,Math.floor((e.clientX-r.left)/r.width*120))),py=Math.min(119,Math.max(0,Math.floor((e.clientY-r.top)/r.height*120))),i=(py*120+px)*4;
+const h=hex(d[i],d[i+1],d[i+2]);c.classList.add('drop','tip');c.style.setProperty('--pick',h);tt.innerHTML='<span class="sw" style="background:'+h+'"></span>'+h},{passive:true})}}
 </script>
 </body>
 </html>
