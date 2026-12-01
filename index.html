@@ -568,10 +568,44 @@ main,footer{position:relative;z-index:1}
 .meacts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
 @media(max-width:700px){.me{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center}.mefig{width:200px}.mechips,.meacts{justify-content:center}}
 @media(prefers-reduced-motion:no-preference){.mefig{animation:bspin 6s linear infinite}.mefig img{animation:none}.mehi{animation:wave 2.6s ease-in-out infinite;transform-origin:70% 70%}@keyframes wave{0%,60%,100%{transform:rotate(0)}10%,30%{transform:rotate(-10deg)}20%,40%{transform:rotate(8deg)}}}
+
+/* ---- fun: tilt, tool cursor, easter eggs ---- */
+.tilt{transform-style:preserve-3d;will-change:transform;transition:transform .5s cubic-bezier(.2,.9,.3,1)}
+.tilt.on{transition:transform .08s linear}
+.glare{position:absolute;inset:0;z-index:6;pointer-events:none;border-radius:inherit;background:radial-gradient(circle at var(--gx,50%) var(--gy,50%),rgba(255,255,255,.35),transparent 55%);opacity:0;transition:opacity .3s;mix-blend-mode:overlay}
+.tilt.on .glare{opacity:1}
+html.cc,html.cc *{cursor:none!important}
+html.cc input,html.cc textarea{cursor:text!important}
+.cur{position:fixed;left:0;top:0;z-index:100;pointer-events:none;display:none}
+html.cc .cur{display:block}
+.cr{position:fixed;left:0;top:0;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:1.5px solid #F49424;box-shadow:0 0 0 1px rgba(0,0,0,.5);transition:width .2s,height .2s,margin .2s,background-color .2s,border-color .2s}
+.cd{position:fixed;left:0;top:0;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:50%;background:#F49424}
+.ct2{position:fixed;left:0;top:0;transform:translate(14px,14px);font:600 12px 'Kanit',sans-serif;background:#F49424;color:#0A0A0A;padding:2px 8px;border-radius:6px;opacity:0;transition:opacity .2s;white-space:nowrap}
+.cur.link .cr{width:56px;height:56px;margin:-28px 0 0 -28px;background:rgba(244,148,36,.15)}
+.cur.zoom .cr{width:70px;height:70px;margin:-35px 0 0 -35px;background:rgba(244,148,36,.18);border-width:2px}
+.cur.lockc .cr{border-color:#E5484D;background:rgba(229,72,77,.12)}
+.cur.tip .ct2{opacity:1}
+.cur.down .cr{transform:scale(.8)}
+html.inv{filter:invert(1) hue-rotate(180deg)}
+html{transition:filter .5s ease}
+.etoast{position:fixed;left:50%;bottom:28px;z-index:90;transform:translate(-50%,140px);background:#F49424;color:#0A0A0A;font-family:'Kanit',sans-serif;font-weight:600;font-size:16px;padding:12px 20px;border-radius:14px;box-shadow:0 20px 40px -18px #000;transition:transform .45s cubic-bezier(.3,1.5,.5,1);max-width:calc(100vw - 32px);text-align:center}
+.etoast.show{transform:translate(-50%,0)}
+.brand{position:relative}
+.ftf{position:absolute;inset:-8px;border:1.5px dashed #F49424;pointer-events:none;display:none}
+.ftf i{position:absolute;width:9px;height:9px;background:#0A0A0A;border:1.5px solid #F49424}
+.ftf i:nth-child(1){left:-5px;top:-5px}.ftf i:nth-child(2){left:calc(50% - 5px);top:-5px}.ftf i:nth-child(3){right:-5px;top:-5px}.ftf i:nth-child(4){right:-5px;top:calc(50% - 5px)}.ftf i:nth-child(5){right:-5px;bottom:-5px}.ftf i:nth-child(6){left:calc(50% - 5px);bottom:-5px}.ftf i:nth-child(7){left:-5px;bottom:-5px}.ftf i:nth-child(8){left:-5px;top:calc(50% - 5px)}
+.brand.ft .ftf{display:block}
+.brand.ft .blogo{cursor:grab}
+.blogo{transition:transform .5s cubic-bezier(.3,1.5,.5,1);transform-origin:50% 50%}
+.brand.ft .blogo{transition:none}
+.hintk kbd{font-family:Consolas,monospace;font-size:12px;border:1px solid #3D3D3D;border-bottom-width:2px;border-radius:5px;padding:0 5px;color:#F49424}
+@media(prefers-reduced-motion:reduce){html{transition:none}.tilt{transition:none}}
 </style>
 </head>
 <body>
 <div class="sdeco" aria-hidden="true"><span class="sd sl">CLICK FOR STUDY · CLICK FOR STUDY</span><span class="sd sr">WORLD OF DESIGN · WORLD OF DESIGN</span></div>
+<div class="cur" id="cur" aria-hidden="true"><i class="cr"></i><i class="cd"></i><b class="ct2"></b></div>
+<div class="etoast" id="etoast" role="status" aria-live="polite"></div>
 <header class="top">
 <div class="wrap">
 <a class="brand" href="#home" data-home aria-label="TUTOR · PANU_WAT69"><img src="logo-w.png" alt="TUTOR" width="261" height="160" class="blogo"><span class="bsub">PANU_WAT69</span></a>
@@ -793,7 +827,7 @@ main,footer{position:relative;z-index:1}
 <button type="button" class="lbn lbnx" id="lbN" aria-label="รูปถัดไป">›</button>
 </div>
 <div id="wipe" aria-hidden="true"><div class="wl"><img src="logo-b.png" alt="" style="height:64px;width:auto"><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
-<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
+<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69 · <span class="hintk">ลองกด <kbd>Ctrl+I</kbd> <kbd>Ctrl+Z</kbd> หรือดับเบิลคลิกโลโก้</span></span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
 
 <script>
 {
@@ -910,6 +944,46 @@ let sx=null;r.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passiv
 show(0);start()}}
 
 {const d=document.querySelector('.sdeco');if(d&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let t=0;addEventListener('scroll',()=>{if(t)return;t=requestAnimationFrame(()=>{d.style.setProperty('--py',(scrollY*-0.25%2400)+'px');t=0})},{passive:true})}}
+
+/* ---- fun features ---- */
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches,FINE=matchMedia('(hover:hover) and (pointer:fine)').matches;
+const toast=(t)=>{const e=document.getElementById('etoast');e.textContent=t;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),2600)};
+/* 1) 3D tilt on covers */
+if(FINE&&!RM){document.querySelectorAll('.f2cv,.dcol .poster').forEach(el=>{
+el.classList.add('tilt');const g=document.createElement('span');g.className='glare';el.appendChild(g);
+el.addEventListener('pointermove',e=>{const r=el.getBoundingClientRect(),x=(e.clientX-r.left)/r.width,y=(e.clientY-r.top)/r.height;el.classList.add('on');el.style.transform=`perspective(800px) rotateY(${(x-.5)*16}deg) rotateX(${(.5-y)*16}deg) scale(1.03)`;el.style.setProperty('--gx',x*100+'%');el.style.setProperty('--gy',y*100+'%')});
+el.addEventListener('pointerleave',()=>{el.classList.remove('on');el.style.transform=''})})}
+/* 2) brush cursor */
+if(FINE&&!RM){const c=document.getElementById('cur'),cr=c.querySelector('.cr'),cd=c.querySelector('.cd'),tt=c.querySelector('.ct2');document.documentElement.classList.add('cc');
+let mx=-99,my=-99,rx=-99,ry=-99;
+addEventListener('pointermove',e=>{mx=e.clientX;my=e.clientY;cd.style.transform=`translate(${mx}px,${my}px)`;tt.style.left=mx+'px';tt.style.top=my+'px';
+const t=e.target;c.classList.remove('link','zoom','lockc','tip');
+if(t.closest('.wk')){c.classList.add('zoom','tip');tt.textContent='🔍 ดูภาพ'}
+else if(t.closest('[aria-disabled="true"],.p2btn,[data-lock]')){c.classList.add('link','lockc','tip');tt.textContent='🔒 ยังไม่เปิด'}
+else if(t.closest('a,button,[data-enter],label,.tool,.rdot')){c.classList.add('link')}},{passive:true});
+addEventListener('pointerdown',()=>c.classList.add('down'));addEventListener('pointerup',()=>c.classList.remove('down'));
+document.addEventListener('pointerleave',()=>{mx=my=-99});
+(function loop(){rx+=(mx-rx)*.22;ry+=(my-ry)*.22;cr.style.transform=`translate(${rx}px,${ry}px)`;requestAnimationFrame(loop)})()}
+/* 3) easter eggs */
+const inField=e=>e.target.closest('input,textarea,[contenteditable]');
+document.addEventListener('keydown',e=>{if(!(e.ctrlKey||e.metaKey)||e.altKey||inField(e))return;const k=e.key.toLowerCase();
+if(k==='i'){e.preventDefault();const on=document.documentElement.classList.toggle('inv');toast(on?'🌗 Invert! (Ctrl+I) กดอีกทีเพื่อกลับ':'กลับเป็นปกติแล้ว ✓')}
+else if(k==='z'&&!e.shiftKey){e.preventDefault();toast('😆 ย้อนกลับไม่ได้นะ นี่เว็บ ไม่ใช่ Photoshop')}});
+const br=document.querySelector('.brand'),lg=br&&br.querySelector('.blogo');
+if(br&&lg){const f=document.createElement('span');f.className='ftf';f.setAttribute('aria-hidden','true');f.innerHTML='<i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>';br.appendChild(f);
+let ang=0,sc=1,drag=null;
+const apply=()=>{lg.style.transform=`rotate(${ang}deg) scale(${sc})`};
+const exit=()=>{br.classList.remove('ft');ang=0;sc=1;apply();document.removeEventListener('pointerdown',outside,true)};
+const outside=e=>{if(!br.contains(e.target))exit()};
+br.addEventListener('dblclick',e=>{e.preventDefault();if(br.classList.contains('ft'))return exit();br.classList.add('ft');toast('Free Transform! ลากหมุน · หมุนล้อเมาส์ย่อขยาย · Enter/Esc ออก');setTimeout(()=>document.addEventListener('pointerdown',outside,true),0)});
+br.addEventListener('click',e=>{if(br.classList.contains('ft')){e.preventDefault();e.stopImmediatePropagation()}},true);
+lg.addEventListener('pointerdown',e=>{if(!br.classList.contains('ft'))return;e.preventDefault();const r=lg.getBoundingClientRect();drag={cx:r.left+r.width/2,cy:r.top+r.height/2,a0:Math.atan2(e.clientY-(r.top+r.height/2),e.clientX-(r.left+r.width/2))*180/Math.PI-ang};lg.setPointerCapture(e.pointerId)});
+lg.addEventListener('pointermove',e=>{if(!drag)return;let a=Math.atan2(e.clientY-drag.cy,e.clientX-drag.cx)*180/Math.PI-drag.a0;if(e.shiftKey)a=Math.round(a/15)*15;ang=a;apply()});
+lg.addEventListener('pointerup',()=>{drag=null});
+br.addEventListener('wheel',e=>{if(!br.classList.contains('ft'))return;e.preventDefault();sc=Math.min(2.5,Math.max(.5,sc-e.deltaY*.001));apply()},{passive:false});
+document.addEventListener('keydown',e=>{if(br.classList.contains('ft')&&(e.key==='Escape'||e.key==='Enter'))exit()})}
+}
 </script>
 </body>
 </html>
