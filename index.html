@@ -218,6 +218,21 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 .feat{margin-top:-8px}
 }
 
+
+.contacts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.ct{position:relative;display:flex;align-items:center;gap:18px;padding:20px 22px;border-radius:18px;border:1.5px solid var(--line);background:var(--bg2);text-decoration:none;color:inherit}
+.ctl{position:absolute;inset:0;border-radius:18px;z-index:1}
+.ci{width:60px;height:60px;border-radius:16px;display:grid;place-items:center;flex:none}
+.ci svg{width:32px;height:32px}
+.cx{display:grid;gap:2px;min-width:0;flex:1}
+.cx b{font-family:'Kanit',sans-serif;font-size:22px;line-height:1.2}
+.cx span{font-size:17px;color:var(--ink);overflow-wrap:anywhere}
+.cx small{font-size:14px;color:var(--soft)}
+.cp{position:relative;z-index:2;flex:none;min-height:44px;padding:0 16px;border-radius:10px;border:1.5px solid var(--acc);background:none;color:var(--acc);font-family:'Kanit',sans-serif;font-weight:600;cursor:pointer;white-space:nowrap}
+.cp.ok{background:var(--acc);color:light-dark(#FBFAF6,#151922)}
+.ct:hover{border-color:var(--acc)}
+@media(prefers-reduced-motion:no-preference){.ct{transition:transform .2s,border-color .2s,box-shadow .2s}.ct:hover{transform:translateY(-3px);box-shadow:0 16px 30px -20px rgba(0,0,0,.6)}.cp:active{transform:scale(.95)}}
+@media(max-width:700px){.contacts{grid-template-columns:minmax(0,1fr)}.ct{padding:16px}.ci{width:52px;height:52px}}
 /* music player */
 .mp{position:fixed;right:max(16px,env(safe-area-inset-right));bottom:max(16px,env(safe-area-inset-bottom));z-index:40;display:flex;align-items:center;gap:12px;padding:10px 12px 10px 10px;border-radius:18px;background:light-dark(rgba(251,250,246,.92),rgba(26,31,42,.92));border:1px solid var(--line);box-shadow:0 18px 40px -18px rgba(0,0,0,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);max-width:calc(100vw - 32px)}
 .mp .disc{width:44px;height:44px;border-radius:12px;flex:none;display:grid;place-items:center;background:linear-gradient(135deg,#31A8FF,#0A5FA3);position:relative;overflow:hidden}
@@ -245,7 +260,7 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 <a class="brand" href="#home" data-home><svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#151922" stroke="#31A8FF" stroke-width="2"/><polygon points="16,17 26,21 16,25 6,21" fill="#0A5FA3"/><polygon points="16,12 26,16 16,20 6,16" fill="#FF9A3C"/><polygon points="16,7 26,11 16,15 6,11" fill="#31A8FF"/></svg>Photoshop พื้นฐาน</a>
 <nav class="nav" aria-label="เมนูหลัก">
 <span class="cls" style="display:contents"><a href="#lessons">บทเรียน</a><a href="#shortcuts">คีย์ลัด</a><a href="#files">ไฟล์ประกอบ</a><button type="button" class="navbtn" data-home>← หน้าแรก</button></span>
-<span class="hm" style="display:contents"><a href="#about">เกี่ยวกับคอร์ส</a><button type="button" class="navbtn on" data-enter>เข้าเรียนฟรี</button></span>
+<span class="hm" style="display:contents"><a href="#about">เกี่ยวกับคอร์ส</a><a href="#contact">ติดต่อ</a><button type="button" class="navbtn on" data-enter>เข้าเรียนฟรี</button></span>
 </nav>
 </div>
 </header>
@@ -338,6 +353,22 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 </div>
 </div>
 </section>
+<section class="band" id="contact">
+<div class="wrap">
+<div class="sec-head"><h2>ติดต่อ</h2><p>สงสัยตรงไหน ทักมาได้เลย</p></div>
+<div class="contacts">
+<a class="ct" href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">
+<span class="ci" style="background:#151922;border:2px solid #31A8FF"><svg viewBox="0 0 24 24" fill="none" stroke="#FBFAF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="6" width="13" height="12" rx="3"/><path d="M16 10l5-3v10l-5-3"/><path d="M8.5 9.5v5l4-2.5z" fill="#FF9A3C" stroke="none"/></svg></span>
+<span class="cx"><b>TikTok</b><span>@panu_wat69</span><small>ดูคลิปสอน และงานออกแบบ ↗</small></span></a>
+<div class="ct">
+<a class="ctl" href="https://line.me/ti/p/~jamedomm" target="_blank" rel="noopener" aria-label="เพิ่มเพื่อนทาง LINE: jamedomm"></a>
+<span class="ci" style="background:#06C755"><svg viewBox="0 0 24 24" fill="none" stroke="#FBFAF6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4C7 4 3 7.2 3 11.2c0 3.5 3 6.4 7.2 7l-.6 2.6 3.6-2.5C17.6 18 21 14.9 21 11.2 21 7.2 17 4 12 4z"/></svg></span>
+<span class="cx"><b>LINE</b><span>ID: jamedomm</span><small>กดเพื่อเพิ่มเพื่อน ↗</small></span>
+<button type="button" class="cp" id="cpLine" aria-label="คัดลอก LINE ID">คัดลอก ID</button>
+</div>
+</div>
+</div>
+</section>
 <section class="band" style="background:#151922;color:#EEF1F6;text-align:center">
 <div class="wrap" style="display:grid;gap:18px;justify-items:center">
 <h2>พร้อมเริ่มเรียนหรือยัง</h2>
@@ -361,7 +392,7 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 <button type="button" class="min" id="mpMin" aria-label="ย่อหรือขยายเครื่องเล่น"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M15 6l-6 6 6 6" id="mpMinI"/></svg></button>
 </div>
 <div id="wipe" aria-hidden="true"><div class="wl"><svg viewBox="0 0 32 32"><rect width="32" height="32" rx="8" fill="#151922"/><polygon points="16,17 26,21 16,25 6,21" fill="#0A5FA3"/><polygon points="16,12 26,16 16,20 6,16" fill="#FF9A3C"/><polygon points="16,7 26,11 16,15 6,11" fill="#31A8FF"/></svg><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
-<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><a href="#home">กลับขึ้นด้านบน</a></div></footer>
+<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
 
 <script>
 {
@@ -436,7 +467,7 @@ const hv=location.hash.slice(1);show(CLS.includes(hv)||/^lesson-\d$/.test(hv));
 document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.navbtn,.list button,.pager button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
 let io=null;
 function reveal(){if(RM.matches||!('IntersectionObserver' in window))return;if(!io)io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('seen');io.unobserve(x.target)}}),{threshold:.15});
-document.querySelectorAll('.sec-head,.file,.about>div,.search,.course').forEach((el,i)=>{if(el.classList.contains('seen')||el.offsetParent===null)return;el.classList.add('rv');el.style.transitionDelay=(el.matches('.file,.about>div,.course')?(i%3)*90:0)+'ms';io.observe(el)})}
+document.querySelectorAll('.sec-head,.file,.about>div,.search,.course,.ct').forEach((el,i)=>{if(el.classList.contains('seen')||el.offsetParent===null)return;el.classList.add('rv');el.style.transitionDelay=(el.matches('.file,.about>div,.course')?(i%3)*90:0)+'ms';io.observe(el)})}
 reveal();
 const all=L.flatMap((l,i)=>l.k.map(([a,b])=>({a,b,l:i+1,t:l.t})));
 const kt=document.getElementById('kt'),q=document.getElementById('q'),qn=document.getElementById('qn');
@@ -483,6 +514,8 @@ vol.addEventListener('input',()=>{if(mg)mg.gain.value=vol.value*0.6;try{localSto
 document.getElementById('mpMin').addEventListener('click',()=>{const sm=mp.classList.toggle('small');mi.setAttribute('d',sm?'M15 6l-6 6 6 6':'M9 6l6 6-6 6')});
 document.addEventListener('visibilitychange',()=>{});
 }
+
+{const b=document.getElementById('cpLine');if(b)b.addEventListener('click',async()=>{let ok=false;try{await navigator.clipboard.writeText('jamedomm');ok=true}catch(e){}b.textContent=ok?'คัดลอกแล้ว ✓':'ID: jamedomm';b.classList.toggle('ok',ok);setTimeout(()=>{b.textContent='คัดลอก ID';b.classList.remove('ok')},1800)})}
 </script>
 </body>
 </html>
