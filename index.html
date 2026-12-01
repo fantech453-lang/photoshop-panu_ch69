@@ -435,6 +435,32 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 .pz .chainfx{display:none}
 
 .duo.entered .dcol{animation:none!important}
+
+/* free vs paid zones */
+.zone{position:relative;z-index:1;max-width:1240px;margin:0 auto 34px;padding:22px;border-radius:26px;border:1.5px dashed var(--line)}
+.zfree{border-color:rgba(49,168,255,.45);background:linear-gradient(160deg,rgba(49,168,255,.08),transparent 60%)}
+.zpaid{border-color:rgba(255,154,60,.5);background:linear-gradient(160deg,rgba(255,154,60,.09),transparent 60%)}
+.zh{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+.zh h3{font-size:clamp(20px,2.2vw,26px)}
+.zh p{font-size:15px;color:var(--soft)}
+.zt{display:inline-flex;align-items:center;gap:6px;font-family:'Kanit',sans-serif;font-weight:700;font-size:14px;letter-spacing:.06em;padding:6px 14px;border-radius:999px;flex:none}
+.zt svg{width:15px;height:15px}
+.zfree .zt{background:#31A8FF;color:#0F1115}
+.zpaid .zt{background:linear-gradient(135deg,#FFB65C,#FF7A3C);color:#1A1008}
+.zinfo{display:flex;flex-direction:column;gap:12px;justify-content:center;padding:24px 26px;border-radius:22px;background:var(--bg2);border:1px solid var(--line)}
+.zinfo h3{font-size:22px}
+.zinfo ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.zinfo li{display:flex;gap:10px;align-items:baseline;color:var(--soft)}
+.zinfo li::before{content:"✓";color:#3DD68C;font-weight:700}
+.zinfo li b{color:var(--ink)}
+.zinfo .btn{align-self:flex-start;margin-top:6px}
+.duo3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.duo3 .dcol,.duo3 .course.p2.dcol{grid-template-columns:minmax(0,1fr)!important;align-items:start;gap:16px}
+.duo3 .dcol .poster{aspect-ratio:1}
+@media(max-width:1100px){.duo3{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:860px){.duo3{grid-template-columns:minmax(0,1fr)}.duo3 .dcol,.duo3 .course.p2.dcol{grid-template-columns:minmax(0,190px) minmax(0,1fr)!important;align-items:center}}
+@media(max-width:600px){.zone{padding:14px;border-radius:20px}.duo3 .dcol,.duo3 .course.p2.dcol{grid-template-columns:minmax(0,130px) minmax(0,1fr)!important}.zh{align-items:flex-start}}
+@media(prefers-reduced-motion:no-preference){.zpaid .zt{animation:zglow 2.4s ease-in-out infinite}@keyframes zglow{50%{box-shadow:0 0 0 6px rgba(255,154,60,.2)}}}
 </style>
 </head>
 <body>
@@ -452,7 +478,9 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 <div id="v-home">
 <section class="band">
 <span class="glow g1" aria-hidden="true"></span><span class="glow g2" aria-hidden="true"></span>
-<div class="wrap duohead"><div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>เปิดแล้ว 1 คอร์ส · เร็ว ๆ นี้อีก 3 คอร์ส</p></div></div>
+<div class="wrap duohead"><div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>ฟรี 1 คอร์ส · เสียเงิน 3 คอร์ส (เร็ว ๆ นี้)</p></div></div>
+<div class="zone zfree">
+<div class="zh"><span class="zt">FREE</span><div><h3>โซนเรียนฟรี</h3><p>เรียนได้ทันที ไม่มีค่าใช้จ่าย</p></div></div>
 <div class="duo">
 <div class="hero hx dcol d1">
 <figure class="poster"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics ผลงานโดย PANU_WAt69" width="1200" height="1200"></figure>
@@ -470,6 +498,21 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 <a class="btn ghost" href="#about">เกี่ยวกับคอร์ส</a>
 </div></div>
 </div>
+<div class="zinfo">
+<h3>ในคอร์สฟรีมีอะไรบ้าง</h3>
+<ul>
+<li><b>7 บทเรียน</b> + งานท้ายบท 1 ชิ้น</li>
+<li><b>สไลด์ PDF</b> 19 หน้า เปิดดูหรือดาวน์โหลดได้</li>
+<li><b>ตารางคีย์ลัด</b> ค้นหาได้ในหน้าเดียว</li>
+<li><b>ไม่ต้องสมัคร</b> กดแล้วเรียนได้ทันที</li>
+</ul>
+<button type="button" class="btn" data-enter>เข้าเรียนฟรี →</button>
+</div>
+</div>
+</div>
+<div class="zone zpaid">
+<div class="zh"><span class="zt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>PREMIUM</span><div><h3>โซนคอร์สเสียเงิน</h3><p>เปิดเร็ว ๆ นี้ · แจ้งราคาเมื่อเปิดคอร์ส</p></div></div>
+<div class="duo duo3">
 <div class="hero hx dcol course locked c2card p2" data-lock id="course2">
 <figure class="poster cv p2cv"><img src="cover2.jpg" alt="ปกคอร์ส Photoshop Re-color" width="800" height="800" loading="lazy"><div class="chainfx" aria-hidden="true"><svg viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice"><g class="chn c1"><ellipse cx="-20" cy="-10" rx="22" ry="11" transform="rotate(32 -20 -10)" fill="none" stroke-width="7"/><ellipse cx="0" cy="2" rx="20" ry="5" transform="rotate(32 0 2)" fill="none" stroke-width="6"/><ellipse cx="20" cy="15" rx="22" ry="11" transform="rotate(32 20 15)" fill="none" stroke-width="7"/><ellipse cx="40" cy="27" rx="20" ry="5" transform="rotate(32 40 27)" fill="none" stroke-width="6"/><ellipse cx="60" cy="39" rx="22" ry="11" transform="rotate(32 60 39)" fill="none" stroke-width="7"/><ellipse cx="80" cy="51" rx="20" ry="5" transform="rotate(32 80 51)" fill="none" stroke-width="6"/><ellipse cx="100" cy="64" rx="22" ry="11" transform="rotate(32 100 64)" fill="none" stroke-width="7"/><ellipse cx="120" cy="76" rx="20" ry="5" transform="rotate(32 120 76)" fill="none" stroke-width="6"/><ellipse cx="140" cy="88" rx="22" ry="11" transform="rotate(32 140 88)" fill="none" stroke-width="7"/><ellipse cx="160" cy="100" rx="20" ry="5" transform="rotate(32 160 100)" fill="none" stroke-width="6"/><ellipse cx="180" cy="113" rx="22" ry="11" transform="rotate(32 180 113)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="137" rx="22" ry="11" transform="rotate(32 220 137)" fill="none" stroke-width="7"/><ellipse cx="240" cy="150" rx="20" ry="5" transform="rotate(32 240 150)" fill="none" stroke-width="6"/><ellipse cx="260" cy="162" rx="22" ry="11" transform="rotate(32 260 162)" fill="none" stroke-width="7"/><ellipse cx="280" cy="174" rx="20" ry="5" transform="rotate(32 280 174)" fill="none" stroke-width="6"/><ellipse cx="300" cy="186" rx="22" ry="11" transform="rotate(32 300 186)" fill="none" stroke-width="7"/><ellipse cx="320" cy="199" rx="20" ry="5" transform="rotate(32 320 199)" fill="none" stroke-width="6"/><ellipse cx="340" cy="211" rx="22" ry="11" transform="rotate(32 340 211)" fill="none" stroke-width="7"/><ellipse cx="360" cy="223" rx="20" ry="5" transform="rotate(32 360 223)" fill="none" stroke-width="6"/><ellipse cx="380" cy="235" rx="22" ry="11" transform="rotate(32 380 235)" fill="none" stroke-width="7"/><ellipse cx="400" cy="248" rx="20" ry="5" transform="rotate(32 400 248)" fill="none" stroke-width="6"/><ellipse cx="420" cy="260" rx="22" ry="11" transform="rotate(32 420 260)" fill="none" stroke-width="7"/></g><g class="chn c2"><ellipse cx="-20" cy="260" rx="22" ry="11" transform="rotate(-32 -20 260)" fill="none" stroke-width="7"/><ellipse cx="0" cy="248" rx="20" ry="5" transform="rotate(-32 0 248)" fill="none" stroke-width="6"/><ellipse cx="20" cy="235" rx="22" ry="11" transform="rotate(-32 20 235)" fill="none" stroke-width="7"/><ellipse cx="40" cy="223" rx="20" ry="5" transform="rotate(-32 40 223)" fill="none" stroke-width="6"/><ellipse cx="60" cy="211" rx="22" ry="11" transform="rotate(-32 60 211)" fill="none" stroke-width="7"/><ellipse cx="80" cy="199" rx="20" ry="5" transform="rotate(-32 80 199)" fill="none" stroke-width="6"/><ellipse cx="100" cy="186" rx="22" ry="11" transform="rotate(-32 100 186)" fill="none" stroke-width="7"/><ellipse cx="120" cy="174" rx="20" ry="5" transform="rotate(-32 120 174)" fill="none" stroke-width="6"/><ellipse cx="140" cy="162" rx="22" ry="11" transform="rotate(-32 140 162)" fill="none" stroke-width="7"/><ellipse cx="160" cy="150" rx="20" ry="5" transform="rotate(-32 160 150)" fill="none" stroke-width="6"/><ellipse cx="180" cy="137" rx="22" ry="11" transform="rotate(-32 180 137)" fill="none" stroke-width="7"/><ellipse cx="200" cy="125" rx="20" ry="5" transform="rotate(-32 200 125)" fill="none" stroke-width="6"/><ellipse cx="220" cy="113" rx="22" ry="11" transform="rotate(-32 220 113)" fill="none" stroke-width="7"/><ellipse cx="240" cy="100" rx="20" ry="5" transform="rotate(-32 240 100)" fill="none" stroke-width="6"/><ellipse cx="260" cy="88" rx="22" ry="11" transform="rotate(-32 260 88)" fill="none" stroke-width="7"/><ellipse cx="280" cy="76" rx="20" ry="5" transform="rotate(-32 280 76)" fill="none" stroke-width="6"/><ellipse cx="300" cy="64" rx="22" ry="11" transform="rotate(-32 300 64)" fill="none" stroke-width="7"/><ellipse cx="320" cy="51" rx="20" ry="5" transform="rotate(-32 320 51)" fill="none" stroke-width="6"/><ellipse cx="340" cy="39" rx="22" ry="11" transform="rotate(-32 340 39)" fill="none" stroke-width="7"/><ellipse cx="360" cy="27" rx="20" ry="5" transform="rotate(-32 360 27)" fill="none" stroke-width="6"/><ellipse cx="380" cy="15" rx="22" ry="11" transform="rotate(-32 380 15)" fill="none" stroke-width="7"/><ellipse cx="400" cy="2" rx="20" ry="5" transform="rotate(-32 400 2)" fill="none" stroke-width="6"/><ellipse cx="420" cy="-10" rx="22" ry="11" transform="rotate(-32 420 -10)" fill="none" stroke-width="7"/></g><g class="pad pd" transform="translate(200 132)"><path d="M-26 -18 V-38 A26 26 0 0 1 26 -38 V-18" fill="none" stroke-width="10" class="shk"/><rect x="-44" y="-20" width="88" height="70" rx="12" class="bdy"/><circle cx="0" cy="8" r="9" fill="#151922"/><rect x="-4" y="10" width="8" height="20" rx="3" fill="#151922"/></g></svg></div></figure>
 <div class="dtx"><div class="tags"><p class="badge">คอร์สที่ 2 · เร็ว ๆ นี้</p><p class="free p2price">XXX <span>บาท</span></p></div>
@@ -494,6 +537,7 @@ td:nth-child(3){grid-column:2;font-size:13px;color:var(--soft);padding-top:0}
 <p class="peek">กำลังเตรียมเนื้อหา</p>
 <div class="dt"><p class="lead msg">รายละเอียดจะมาเร็ว ๆ นี้</p></div>
 <div class="acts"><button type="button" class="btn p2btn" disabled tabindex="-1"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true" style="width:18px;height:18px;margin-right:8px"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>ยังไม่เปิด</button></div></div>
+</div>
 </div>
 </div>
 </section>
@@ -682,7 +726,7 @@ document.addEventListener('keydown',e=>{if(lb.hidden)return;if(e.key==='Escape')
 let sx=null;lb.addEventListener('touchstart',e=>{sx=e.touches[0].clientX},{passive:true});lb.addEventListener('touchend',e=>{if(sx===null)return;const d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>50)show(k+(d<0?1:-1));sx=null});
 }
 
-{const d=document.querySelector('.duo');if(d){const f=()=>d.classList.add('entered');setTimeout(f,1400);d.addEventListener('pointerdown',f,{once:true})}}
+document.querySelectorAll('.duo').forEach(d=>{const f=()=>d.classList.add('entered');setTimeout(f,1600);d.addEventListener('pointerdown',f,{once:true})});
 </script>
 </body>
 </html>
