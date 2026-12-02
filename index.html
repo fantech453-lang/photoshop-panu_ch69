@@ -597,6 +597,29 @@ html.cc .cur{display:block}
 /* eyedropper on covers */
 .ct2 .sw{display:inline-block;width:12px;height:12px;border-radius:3px;border:1.5px solid #0A0A0A;vertical-align:-1px;margin-right:6px}
 .cur.drop .cr{width:44px;height:44px;margin:-22px 0 0 -22px;border-width:6px;border-color:var(--pick,#F49424);background:none}
+
+/* book-open transition (enter classroom) */
+#bk{position:fixed;inset:0;z-index:51;display:grid;place-items:center;perspective:1800px;pointer-events:none;visibility:hidden}
+#bk.on{visibility:visible;pointer-events:auto}
+#bk .bk-bg{position:absolute;inset:0;background:#0A0A0A;opacity:0}
+#bk .bk-flash{position:absolute;inset:0;background:#FBF7EE;opacity:0}
+#bk .bk-fly,#bk .bk-shift{position:relative;width:var(--bw);height:var(--bw);transform-style:preserve-3d}
+#bk{--bw:min(46vmin,360px)}
+#bk .bk-book{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(8deg)}
+#bk .bk-pr,#bk .bk-pg{position:absolute;inset:0;border-radius:2px 8px 8px 2px;background:#FBF7EE}
+#bk .bk-pr{box-shadow:0 30px 60px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:12%;background:linear-gradient(90deg,#E9E2D2 0,#FBF7EE 9%,#FBF7EE)}
+#bk .bk-pr img{height:22%;width:auto}
+#bk .bk-pr b{font-family:'Kanit',sans-serif;font-size:calc(var(--bw)*.075);color:#0D0D0D;line-height:1.2}
+#bk .bk-pr span{font-family:'Kanit',sans-serif;font-size:calc(var(--bw)*.045);color:#F49424;font-weight:600}
+#bk .bk-pr i{display:block;width:40%;height:3px;border-radius:2px;background:#F49424}
+#bk .bk-pg{transform-origin:left center;transform-style:preserve-3d;backface-visibility:visible;background:repeating-linear-gradient(#FBF7EE 0 calc(var(--bw)*.07),#ECE5D6 0 calc(var(--bw)*.07 + 1px));background-color:#FBF7EE;box-shadow:inset 8px 0 14px -8px rgba(0,0,0,.25)}
+#bk .bk-cv{position:absolute;inset:0;transform-origin:left center;transform-style:preserve-3d}
+#bk .bk-cv>div{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:2px 8px 8px 2px;overflow:hidden}
+#bk .bk-front{box-shadow:0 30px 60px rgba(0,0,0,.55)}
+#bk .bk-front img{width:100%;height:100%;object-fit:cover;display:block}
+#bk .bk-front::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.35),rgba(255,255,255,.08) 4%,transparent 9%)}
+#bk .bk-in{transform:rotateY(180deg);background:#F49424;display:grid;place-items:center}
+#bk .bk-in img{width:42%;height:auto;opacity:.9}
 </style>
 </head>
 <body>
@@ -823,6 +846,11 @@ html.cc .cur{display:block}
 <figure class="lbf"><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
 <button type="button" class="lbn lbnx" id="lbN" aria-label="รูปถัดไป">›</button>
 </div>
+<div id="bk" aria-hidden="true"><div class="bk-bg"></div><div class="bk-fly"><div class="bk-shift"><div class="bk-book">
+<div class="bk-pr"><img src="logo-b.png" alt=""><i></i><b id="bkT">Photoshop - Skibidi</b><span>เข้าสู่ห้องเรียน</span></div>
+<div class="bk-pg"></div><div class="bk-pg"></div>
+<div class="bk-cv"><div class="bk-front"><img id="bkI" src="cover.jpg" alt=""></div><div class="bk-in"><img src="logo-b.png" alt=""></div></div>
+</div></div></div><div class="bk-flash"></div></div>
 <div id="wipe" aria-hidden="true"><div class="wl"><img src="logo-b.png" alt="" style="height:64px;width:auto"><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
 <footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
 
@@ -889,7 +917,30 @@ const b=back?['inset(0 0 0 0)','inset(0 100% 0 0)']:['inset(0 0 0 0)','inset(0 0
 W.animate({clipPath:a},{duration:380,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished.then(()=>{
 fn();const v=back?vh[0]:vc;v.classList.remove('view-in');void v.offsetWidth;v.classList.add('view-in');
 return new Promise(r=>setTimeout(r,180))}).then(()=>W.animate({clipPath:b},{duration:420,easing:'cubic-bezier(.7,0,.3,1)',fill:'forwards'}).finished).then(()=>{busy=false;reveal()})}
-function enter(){wipe('เข้าสู่ห้องเรียน',false,()=>{show(true);history.replaceState(null,'','#class');scrollTo(0,0)})}
+function goClass(){show(true);history.replaceState(null,'','#class');scrollTo(0,0)}
+const BK=document.getElementById('bk');
+function bookOpen(src,fn){
+if(RM.matches||!BK.animate){fn();return}
+if(busy)return;busy=true;
+const card=src&&src.closest('.feat2,.dcol,.hero'),im=card&&card.querySelector('.f2cv img,.poster img'),ti=card&&card.querySelector('h1,h2');
+if(im)document.getElementById('bkI').src=im.currentSrc||im.src;
+if(ti)document.getElementById('bkT').textContent=ti.textContent;
+BK.classList.add('on');
+const fly=BK.querySelector('.bk-fly'),sh=BK.querySelector('.bk-shift'),cv=BK.querySelector('.bk-cv'),pg=BK.querySelectorAll('.bk-pg'),bg=BK.querySelector('.bk-bg'),fl=BK.querySelector('.bk-flash');
+const E='cubic-bezier(.65,0,.35,1)',O={fill:'forwards'};
+const box=fly.getBoundingClientRect();let from='translate(0,40px) scale(.6)';
+if(im){const r=im.getBoundingClientRect();if(r.width&&r.bottom>0&&r.top<innerHeight){const k=r.width/box.width;from=`translate(${r.left+r.width/2-(box.left+box.width/2)}px,${r.top+r.height/2-(box.top+box.height/2)}px) scale(${k})`}}
+const anims=[];const A=(el,kf,o)=>{const a=el.animate(kf,Object.assign({},O,o));anims.push(a);return a};
+A(bg,[{opacity:0},{opacity:.88}],{duration:420,easing:'ease-out'});
+A(fly,[{transform:from},{transform:'translate(0,0) scale(1)'}],{duration:520,easing:'cubic-bezier(.2,.8,.2,1)'});
+A(sh,[{transform:'translateX(0) scale(1)'},{transform:'translateX(50%) scale(1)',offset:.55},{transform:'translateX(50%) scale(1)',offset:.75},{transform:'translateX(25%) scale(3.2)'}],{duration:1500,delay:520,easing:E});
+A(cv,[{transform:'rotateY(0deg)'},{transform:'rotateY(-172deg)'}],{duration:820,delay:560,easing:E});
+pg.forEach((p,i)=>A(p,[{transform:'rotateY(0deg)'},{transform:`rotateY(${-168+i*4}deg)`}],{duration:620,delay:900+i*170,easing:E}));
+A(fl,[{opacity:0},{opacity:1}],{duration:300,delay:1750,easing:'ease-in'}).finished.then(()=>{
+fn();vc.classList.remove('view-in');void vc.offsetWidth;vc.classList.add('view-in');
+return BK.animate([{opacity:1},{opacity:0}],{duration:380,easing:'ease-out',fill:'forwards'}).finished}).then(()=>{
+anims.forEach(a=>a.cancel());BK.getAnimations().forEach(a=>a.cancel());BK.classList.remove('on');busy=false;reveal()})}
+function enter(e){bookOpen(e&&e.currentTarget,goClass)}
 function leave(){wipe('กลับหน้าแรก',true,()=>{show(false);history.replaceState(null,'','#home');scrollTo(0,0)})}
 document.querySelector('.slidebtn').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>b.classList.remove('bounce'),650)});
 document.querySelectorAll('[data-lock]').forEach(c=>{let t;const m=c.querySelector('.msg'),d=m.textContent;c.addEventListener('click',()=>{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');m.textContent='คอร์สนี้ยังล็อกอยู่ · เปิดเร็ว ๆ นี้';clearTimeout(t);t=setTimeout(()=>{c.classList.remove('no');m.textContent=d},1700)})});
