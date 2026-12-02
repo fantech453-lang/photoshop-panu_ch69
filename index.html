@@ -159,7 +159,6 @@ td:first-child{width:28%}
 body:not(.in) .cls{display:none!important}body.in .hm{display:none!important}
 .welcome{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding-bottom:0}
 footer{background:#0D0D0D;color:#BDBDBD;font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media(max-width:860px){.lessons{grid-template-columns:minmax(0,1fr)}.files,.about{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.hero{grid-template-columns:minmax(0,1fr)}.nav{margin-left:0;width:100%;overflow-x:auto;flex-wrap:nowrap}.nav a{flex:none}
@@ -619,6 +618,35 @@ html.cc .cur{display:block}
 html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45s!important}
 @media(max-width:600px){.lamp{top:56px;right:12px;transform:scale(.8)}.lamp .cord{height:36px}.lamp.pull .cord{height:48px}}
 figure[data-enter]{cursor:pointer}
+
+/* footer */
+.ft{background:#0D0D0D;color:#9A9A9A;font-size:15px;padding:clamp(40px,5vw,72px) max(5vw,16px) 0;border-top:1px solid #222}
+.ftg{display:grid;grid-template-columns:1.1fr 1fr 1fr 1fr;gap:clamp(24px,4vw,56px)}
+.flogo{height:56px;width:auto;display:block;margin-bottom:18px}
+.fbrand p{line-height:1.7;max-width:30ch}
+.fso{display:flex;gap:10px;margin-top:22px}
+.fso a{width:46px;height:46px;border-radius:50%;background:#1C1C1C;color:#F2F2F2;display:grid;place-items:center;transition:background .2s,color .2s,transform .2s}
+.fso a:hover{background:#F49424;color:#0D0D0D;transform:translateY(-3px)}
+.fso svg{width:18px;height:18px}
+.ft h4{font-family:'Kanit',sans-serif;font-size:18px;font-weight:700;color:#F2F2F2;margin:0 0 20px;display:flex;align-items:center;gap:14px;letter-spacing:.02em}
+.ft h4::before{content:"";width:22px;height:2px;background:#F49424;flex:none}
+.flinks{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.flinks a,.flinks button{color:#9A9A9A;text-decoration:none;background:none;border:0;padding:0;cursor:pointer;font:inherit;display:inline-flex;align-items:center;gap:10px;transition:color .2s}
+.flinks a::before,.flinks button::before{content:"";width:5px;height:5px;border-radius:50%;background:#555;transition:background .2s}
+.flinks a:hover,.flinks button:hover{color:#F49424}.flinks a:hover::before,.flinks button:hover::before{background:#F49424}
+.fct{list-style:none;margin:0;padding:0}
+.fct li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid #262626;color:#F2F2F2;font-family:'Kanit',sans-serif}
+.fct li:first-child{padding-top:0}
+.fct svg{width:18px;height:18px;color:#F49424;flex:none}
+.fct a{color:#F2F2F2;text-decoration:none}.fct a:hover{color:#F49424}
+.fgal{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.fg{padding:0;border:0;background:#1C1C1C;aspect-ratio:1;overflow:hidden;cursor:pointer;border-radius:4px}
+.fg img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .35s,filter .35s;filter:grayscale(.25)}
+.fg:hover img{transform:scale(1.08);filter:none}
+.fbot{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:clamp(32px,4vw,56px);padding:20px 0 24px;border-top:1px solid #222;font-size:14px}
+.fbot a{color:#9A9A9A;text-decoration:none}.fbot a:hover{color:#F49424}
+@media(max-width:1000px){.ftg{grid-template-columns:1fr 1fr}}
+@media(max-width:600px){.ftg{grid-template-columns:1fr}.fgal{max-width:360px}}
 </style>
 </head>
 <body>
@@ -698,7 +726,7 @@ figure[data-enter]{cursor:pointer}
 </div>
 </div>
 <div class="wrap duohead" id="courses"><div class="sec-head"><h2>คอร์สทั้งหมด</h2><p>ฟรี 3 คอร์ส · เสียเงิน 3 คอร์ส</p></div></div>
-<div class="zone zfree">
+<div class="zone zfree" id="free">
 <div class="zh"><span class="zt">FREE</span><div><h3>โซนเรียนฟรี</h3><p>เรียนได้ทันที ไม่มีค่าใช้จ่าย</p></div></div>
 <div class="duo duo3">
 <div class="hero hx dcol d1">
@@ -737,7 +765,7 @@ figure[data-enter]{cursor:pointer}
 </div>
 
 </div>
-<div class="zone zpaid">
+<div class="zone zpaid" id="paid">
 <div class="zh"><span class="zt"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2.5" fill="currentColor" stroke="none"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>PREMIUM</span><div><h3>โซนคอร์สเสียเงิน</h3><p>เปิดเร็ว ๆ นี้ · แจ้งราคาเมื่อเปิดคอร์ส</p></div></div>
 <div class="duo duo3">
 <div class="hero hx dcol course locked c2card p2" data-lock>
@@ -851,7 +879,16 @@ figure[data-enter]{cursor:pointer}
 <button type="button" class="lbn lbnx" id="lbN" aria-label="รูปถัดไป">›</button>
 </div>
 <div id="wipe" aria-hidden="true"><div class="wl"><img src="logo-b.png" alt="" style="height:64px;width:auto"><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
-<footer class="band"><div class="wrap"><span>Photoshop พื้นฐาน · ส่วนที่ 1 · โดย PANU_WAt69</span><span style="display:flex;gap:18px;flex-wrap:wrap"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">TikTok @panu_wat69</a><span>LINE: jamedomm</span><a href="#home">กลับขึ้นด้านบน</a></span></div></footer>
+<footer class="ft">
+<div class="wrap ftg">
+<div class="fcol fbrand"><img src="logo-w.png" alt="TUTOR" width="261" height="160" class="flogo"><p>World Of Design · เว็บสอนออกแบบกราฟิก Photoshop, Illustrator และ Figma โดย PANU_WAT69</p>
+<div class="fso"><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener" aria-label="TikTok @panu_wat69"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg></a><a href="https://line.me/ti/p/~jamedomm" target="_blank" rel="noopener" aria-label="LINE jamedomm"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3zM8.3 13.4H6.4a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.4a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0zm4.7 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9z"/></svg></a><a href="#home" aria-label="กลับขึ้นด้านบน"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div></div>
+<div class="fcol"><h4>ลิงก์สำคัญ</h4><ul class="flinks"><li><a href="#courses">คอร์สทั้งหมด</a></li><li><a href="#works">ผลงาน</a></li><li><a href="#free">คอร์สเรียนฟรี</a></li><li><a href="#me">เกี่ยวกับฉัน</a></li><li><a href="#paid">คอร์สเสียเงิน</a></li><li><a href="#contact">ติดต่อ</a></li><li><a href="photoshop-part1.pdf" target="_blank" rel="noopener">สไลด์ PDF</a></li><li><button type="button" data-enter>เข้าเรียนฟรี</button></li></ul></div>
+<div class="fcol"><h4>ติดต่อ</h4><ul class="fct"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 5.8A4.3 4.3 0 0 1 15.5 3h-3.1v12.4a2.6 2.6 0 1 1-2.6-2.6c.3 0 .5 0 .8.1V9.7a5.7 5.7 0 1 0 4.9 5.7V9.1a7.4 7.4 0 0 0 4.3 1.4V7.4a4.3 4.3 0 0 1-3.2-1.6z"/></svg><a href="https://www.tiktok.com/@panu_wat69" target="_blank" rel="noopener">@panu_wat69</a></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 3C6.5 3 2 6.6 2 11c0 4 3.5 7.3 8.3 7.9.3.1.8.2.9.5.1.3.1.7 0 1l-.1.9c0 .3-.2 1 .9.5s5.9-3.5 8-6c1.4-1.6 2-3.2 2-4.8C22 6.6 17.5 3 12 3zM8.3 13.4H6.4a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 1 0v3.4h1.4a.5.5 0 0 1 0 1zm2-.5a.5.5 0 0 1-1 0V9a.5.5 0 0 1 1 0zm4.7 0a.5.5 0 0 1-.9.3l-2-2.7v2.4a.5.5 0 0 1-1 0V9a.5.5 0 0 1 .9-.3l2 2.7V9a.5.5 0 0 1 1 0zm3.1-2.4a.5.5 0 0 1 0 1h-1.4v.9h1.4a.5.5 0 0 1 0 1h-1.9a.5.5 0 0 1-.5-.5V9a.5.5 0 0 1 .5-.5h1.9a.5.5 0 0 1 0 1h-1.4v.9z"/></svg><span>LINE: jamedomm</span></li><li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><span>PANU_WAT69 · Graphic Designer</span></li></ul></div>
+<div class="fcol"><h4>ผลงานล่าสุด</h4><div class="fgal" id="fgal"><button type="button" class="fg" data-i="0" aria-label="เปิดดูผลงานชิ้นที่ 1"><img src="works/w01-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="1" aria-label="เปิดดูผลงานชิ้นที่ 2"><img src="works/w02-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="2" aria-label="เปิดดูผลงานชิ้นที่ 3"><img src="works/w03-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="3" aria-label="เปิดดูผลงานชิ้นที่ 4"><img src="works/w04-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="4" aria-label="เปิดดูผลงานชิ้นที่ 5"><img src="works/w05-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="5" aria-label="เปิดดูผลงานชิ้นที่ 6"><img src="works/w06-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="6" aria-label="เปิดดูผลงานชิ้นที่ 7"><img src="works/w07-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="7" aria-label="เปิดดูผลงานชิ้นที่ 8"><img src="works/w08-t.jpg" alt="" width="368" height="520" loading="lazy"></button><button type="button" class="fg" data-i="8" aria-label="เปิดดูผลงานชิ้นที่ 9"><img src="works/w09-t.jpg" alt="" width="368" height="520" loading="lazy"></button></div></div>
+</div>
+<div class="wrap fbot"><span>© 2026 World Of Design · โดย PANU_WAT69</span><a href="#home">กลับขึ้นด้านบน ↑</a></div>
+</footer>
 
 <script>
 {
@@ -921,6 +958,9 @@ function leave(){wipe('กลับหน้าแรก',true,()=>{show(false);
 document.querySelector('.slidebtn').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>b.classList.remove('bounce'),650)});
 document.querySelectorAll('[data-lock]').forEach(c=>{let t;const m=c.querySelector('.msg'),d=m.textContent;c.addEventListener('click',()=>{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');m.textContent='คอร์สนี้ยังล็อกอยู่ · เปิดเร็ว ๆ นี้';clearTimeout(t);t=setTimeout(()=>{c.classList.remove('no');m.textContent=d},1700)})});
 document.querySelectorAll('[data-enter]').forEach(b=>{b.addEventListener('click',enter);if(b.tagName!=='BUTTON')b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}})});
+
+/* footer links from classroom: return home then scroll */
+document.querySelector('.ft').addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(!a||!document.body.classList.contains('in'))return;const id=a.getAttribute('href').slice(1),t=document.getElementById(id);e.preventDefault();leave();if(t&&id!=='home')setTimeout(()=>t.scrollIntoView({behavior:'smooth'}),1100)});
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();leave()}));
 const hv=location.hash.slice(1);show(CLS.includes(hv)||/^lesson-\d$/.test(hv));
 document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.navbtn,.list button,.pager button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
@@ -944,7 +984,7 @@ q.addEventListener('input',table);table();
 function show(i){k=(i+F.length)%F.length;im.src=F[k];im.alt='ผลงานชิ้นที่ '+(k+1)+' โดย PANU_WAt69';cap.textContent='ผลงาน '+(k+1)+' / '+F.length+' · PANU_WAt69';im.style.animation='none';void im.offsetWidth;im.style.animation=''}
 function open(i){last=document.activeElement;show(i);lb.hidden=false;document.body.style.overflow='hidden';document.getElementById('lbX').focus()}
 function close(){lb.hidden=true;document.body.style.overflow='';if(last)last.focus()}
-document.getElementById('mq').addEventListener('click',e=>{const b=e.target.closest('button.wk');if(b)open(+b.dataset.i)});
+document.getElementById('mq').addEventListener('click',e=>{const b=e.target.closest('button.wk');if(b)open(+b.dataset.i)});document.getElementById('fgal').addEventListener('click',e=>{const b=e.target.closest('button.fg');if(b)open(+b.dataset.i)});
 document.getElementById('lbX').addEventListener('click',close);
 document.getElementById('lbP').addEventListener('click',()=>show(k-1));
 document.getElementById('lbN').addEventListener('click',()=>show(k+1));
