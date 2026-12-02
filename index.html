@@ -616,6 +616,7 @@ html.cc .cur{display:block}
 @keyframes lswing{0%{transform:rotate(0)}18%{transform:rotate(14deg)}38%{transform:rotate(-10deg)}58%{transform:rotate(6deg)}78%{transform:rotate(-3deg)}100%{transform:rotate(0)}}
 html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45s!important}
 @media(max-width:600px){.lamp{top:56px;right:12px;transform:scale(.8)}.lamp .cord{height:36px}.lamp.pull .cord{height:48px}}
+figure[data-enter]{cursor:pointer}
 </style>
 </head>
 <body>
@@ -683,7 +684,7 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 </div>
 </div>
 <div class="feat2 fs t-bl"  aria-roledescription="สไลด์" aria-label="คอร์สแนะนำ 6 จาก 6">
-<figure class="f2cv"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics" width="800" height="800" loading="lazy"></figure>
+<figure class="f2cv" data-enter role="button" tabindex="0" aria-label="เข้าเรียน Photoshop - Skibidi"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics" width="800" height="800" loading="lazy"></figure>
 <div class="f2tx">
 <div class="f2tags"><span class="f2lab">★ คอร์สแนะนำ</span><span class="freep">FREE</span></div>
 <h2>Photoshop - Skibidi</h2>
@@ -699,7 +700,7 @@ html.thx,html.thx *{transition:background-color .45s,color .45s,border-color .45
 <div class="zh"><span class="zt">FREE</span><div><h3>โซนเรียนฟรี</h3><p>เรียนได้ทันที ไม่มีค่าใช้จ่าย</p></div></div>
 <div class="duo duo3">
 <div class="hero hx dcol d1">
-<figure class="poster"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics ผลงานโดย PANU_WAt69" width="1200" height="1200"></figure>
+<figure class="poster" data-enter role="button" tabindex="0" aria-label="เข้าเรียน Photoshop - Skibidi"><img src="cover.jpg" alt="ปกคอร์ส Photoshop Basics ผลงานโดย PANU_WAt69" width="1200" height="1200"></figure>
 <div class="dtx"><div class="tags"><p class="badge">ส่วนที่ 1 · พื้นฐาน</p><p class="free">FREE <span>เรียนฟรี</span></p></div>
 <h1>Photoshop - Skibidi</h1>
 <p class="peek">ชี้เพื่อดูรายละเอียด</p>
@@ -913,7 +914,7 @@ function enter(){wipe('เข้าสู่ห้องเรียน',false,(
 function leave(){wipe('กลับหน้าแรก',true,()=>{show(false);history.replaceState(null,'','#home');scrollTo(0,0)})}
 document.querySelector('.slidebtn').addEventListener('click',e=>{const b=e.currentTarget;b.classList.remove('bounce');void b.offsetWidth;b.classList.add('bounce');setTimeout(()=>b.classList.remove('bounce'),650)});
 document.querySelectorAll('[data-lock]').forEach(c=>{let t;const m=c.querySelector('.msg'),d=m.textContent;c.addEventListener('click',()=>{c.classList.remove('no');void c.offsetWidth;c.classList.add('no');m.textContent='คอร์สนี้ยังล็อกอยู่ · เปิดเร็ว ๆ นี้';clearTimeout(t);t=setTimeout(()=>{c.classList.remove('no');m.textContent=d},1700)})});
-document.querySelectorAll('[data-enter]').forEach(b=>b.addEventListener('click',enter));
+document.querySelectorAll('[data-enter]').forEach(b=>{b.addEventListener('click',enter);if(b.tagName!=='BUTTON')b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();enter()}})});
 document.querySelectorAll('[data-home]').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();leave()}));
 const hv=location.hash.slice(1);show(CLS.includes(hv)||/^lesson-\d$/.test(hv));
 document.addEventListener('pointerdown',e=>{if(RM.matches)return;const b=e.target.closest('.btn,.navbtn,.list button,.pager button');if(!b||b.disabled)return;const r=b.getBoundingClientRect(),d=Math.max(r.width,r.height),sp=document.createElement('span');sp.className='rip';sp.style.cssText=`width:${d}px;height:${d}px;left:${e.clientX-r.left-d/2}px;top:${e.clientY-r.top-d/2}px`;b.appendChild(sp);setTimeout(()=>sp.remove(),600)});
