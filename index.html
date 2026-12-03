@@ -647,6 +647,33 @@ figure[data-enter]{cursor:pointer}
 .fbot a{color:#9A9A9A;text-decoration:none}.fbot a:hover{color:#F49424}
 @media(max-width:1000px){.ftg{grid-template-columns:1fr 1fr}}
 @media(max-width:600px){.ftg{grid-template-columns:1fr}.fgal{max-width:360px}}
+
+/* lesson video player */
+.rcol{display:grid;gap:20px;min-width:0}
+.vbox{background:#0A0A0A;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.vhd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 18px;background:#141414;border-bottom:1px solid #222}
+.vhd b{font-family:'Kanit',sans-serif;font-size:16px;color:#F2F2F2;display:flex;align-items:center;gap:10px}
+.vhd b::before{content:"";width:9px;height:9px;border-radius:50%;background:#F49424;box-shadow:0 0 0 4px rgba(244,148,36,.2)}
+.vhd span{font-size:13px;color:#9A9A9A}
+.vp{position:relative;aspect-ratio:16/9;background:#000;user-select:none}
+.vp video{width:100%;height:100%;display:block;object-fit:contain;background:#000}
+.vbig{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;background:#F49424;color:#0D0D0D;display:grid;place-items:center;cursor:pointer;box-shadow:0 10px 40px rgba(244,148,36,.45);transition:transform .2s cubic-bezier(.3,1.6,.5,1),opacity .25s}
+.vbig svg{width:34px;height:34px;margin-left:5px}
+.vbig:hover{transform:scale(1.08)}
+.vp.playing .vbig{opacity:0;pointer-events:none;transform:scale(.8)}
+.vbar{position:absolute;left:0;right:0;bottom:0;display:flex;align-items:center;gap:10px;padding:26px 14px 10px;background:linear-gradient(transparent,rgba(0,0,0,.85));color:#F2F2F2;font:600 13px/1 'Kanit',sans-serif;transition:opacity .3s}
+.vp.playing.idle .vbar{opacity:0}
+.vbar button{background:none;border:0;color:inherit;cursor:pointer;padding:6px;border-radius:8px;display:grid;place-items:center;font:inherit;min-width:34px;min-height:34px}
+.vbar button:hover{background:rgba(255,255,255,.12);color:#F49424}
+.vbar svg{width:20px;height:20px}
+.vseek{flex:1;height:6px;border-radius:3px;background:rgba(255,255,255,.25);position:relative;cursor:pointer}
+.vseek i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:#F49424;width:0}
+.vseek i::after{content:"";position:absolute;right:-7px;top:50%;width:14px;height:14px;margin-top:-7px;border-radius:50%;background:#fff;box-shadow:0 0 0 3px #F49424;transform:scale(0);transition:transform .15s}
+.vseek:hover i::after{transform:scale(1)}
+.vt{min-width:84px;text-align:center;color:#D9D9D9;font-variant-numeric:tabular-nums}
+.vnone{aspect-ratio:16/9;display:grid;place-items:center;text-align:center;gap:8px;color:#9A9A9A;background:repeating-linear-gradient(135deg,#111 0 14px,#151515 0 28px)}
+.vnone b{display:block;font-family:'Kanit',sans-serif;font-size:20px;color:#F2F2F2;margin-bottom:6px}
+@media(max-width:600px){.vbig{width:64px;height:64px}.vbig svg{width:26px;height:26px}.vt{min-width:0;font-size:12px}.vspd{display:none!important}}
 </style>
 </head>
 <body>
@@ -807,7 +834,7 @@ figure[data-enter]{cursor:pointer}
 <div class="feat"><a class="slidebtn" href="photoshop-part1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22v5M10 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 10l6 3.5-6 3.5z" fill="currentColor"/></svg><span>สไลด์</span><small>PDF · เปิดแท็บใหม่ ↗</small></a></div>
 <div class="lessons">
 <nav class="list" aria-label="รายการบทเรียน"><h3>ส่วนที่ 1: พื้นฐาน</h3><div id="list"></div></nav>
-<article class="pane" id="pane" aria-live="polite"></article>
+<div class="rcol"><div class="vbox" id="vbox"></div><article class="pane" id="pane" aria-live="polite"></article></div>
 </div>
 </div>
 </section>
@@ -919,6 +946,36 @@ let cur=0,dir=1;
 const fromHash=()=>{const m=location.hash.match(/^#lesson-(\d)$/);return m&&+m[1]>=1&&+m[1]<=L.length?+m[1]-1:null};
 const h=fromHash();if(h!==null)cur=h;else{try{const s=+localStorage.getItem('ps-lesson');if(s>=0&&s<L.length)cur=s}catch(e){}}
 const kb=s=>s.replace(/(Ctrl|Alt|Shift|Cmd)[^ ]*|^[A-Z]$|^F7$|^Tab$|^Space|^Enter|^Esc/g,m=>`<kbd>${m}</kbd>`);
+
+/* lesson videos: put a file in videos/ (or a YouTube id) per lesson. index 0-6 = บทที่ 1-7, 7 = งานท้ายบท */
+const VID=[0,1,2,3,4,5,6,7].map(()=>({src:'videos/demo.mp4',poster:'videos/demo-poster.jpg',demo:true}));
+const vbox=document.getElementById('vbox');let vcur=-1;
+const ICP='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M7 4.5v15l13-7.5z"/></svg>',ICS='<svg viewBox="0 0 24 24"><path fill="currentColor" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg>';
+const fmt=t=>{t=Math.max(0,t|0);return (t/60|0)+':'+String(t%60).padStart(2,'0')};
+function renderVideo(){if(vcur===cur)return;vcur=cur;const v=VID[cur],l=L[cur],lab=cur<7?'คลิปบทที่ '+(cur+1):'คลิปงานท้ายบท';
+if(!v){vbox.innerHTML=`<div class="vhd"><b>${lab}</b><span>${l.t}</span></div><div class="vnone"><div><b>คลิปบทนี้กำลังจะมา</b>ระหว่างนี้ดูเนื้อหาและสไลด์ด้านล่างได้เลย</div></div>`;return}
+if(v.yt){vbox.innerHTML=`<div class="vhd"><b>${lab}</b><span>${l.t}</span></div><div class="vp"><iframe src="https://www.youtube-nocookie.com/embed/${v.yt}?rel=0&modestbranding=1" title="${lab}" allow="accelerometer;autoplay;encrypted-media;gyroscope;picture-in-picture" allowfullscreen style="position:absolute;inset:0;width:100%;height:100%;border:0"></iframe></div>`;return}
+vbox.innerHTML=`<div class="vhd"><b>${lab}${v.demo?' · ตัวอย่าง':''}</b><span>${l.t}</span></div>
+<div class="vp" tabindex="0" aria-label="ตัวเล่นวิดีโอ ${lab}"><video preload="metadata" playsinline poster="${v.poster||''}" src="${v.src}"></video>
+<button type="button" class="vbig" aria-label="เล่นคลิป">PLAY</button>
+<div class="vbar"><button type="button" class="vpl" aria-label="เล่น/หยุด">PLAY</button><div class="vseek" role="slider" aria-label="ตำแหน่งคลิป" tabindex="0"><i></i></div><span class="vt">0:00 / 0:00</span>
+<button type="button" class="vspd" aria-label="ความเร็ว">1x</button><button type="button" class="vmu" aria-label="ปิด/เปิดเสียง"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/><path class="mw" d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg></button><button type="button" class="vfs" aria-label="เต็มจอ"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div></div>`;
+const vp=vbox.querySelector('.vp'),vd=vp.querySelector('video'),big=vp.querySelector('.vbig'),pl=vp.querySelector('.vpl'),sk=vp.querySelector('.vseek'),bar=sk.querySelector('i'),vt=vp.querySelector('.vt'),spd=vp.querySelector('.vspd'),mu=vp.querySelector('.vmu');
+big.innerHTML=ICP;pl.innerHTML=ICP;
+const tog=()=>vd.paused?vd.play():vd.pause();
+const upd=()=>{const d=vd.duration||0;bar.style.width=(d?vd.currentTime/d*100:0)+'%';vt.textContent=fmt(vd.currentTime)+' / '+fmt(d)};
+vd.addEventListener('play',()=>{vp.classList.add('playing');pl.innerHTML=ICS});
+vd.addEventListener('pause',()=>{vp.classList.remove('playing');pl.innerHTML=ICP});
+vd.addEventListener('timeupdate',upd);vd.addEventListener('loadedmetadata',upd);
+vd.addEventListener('click',tog);big.addEventListener('click',tog);pl.addEventListener('click',tog);
+const seek=e=>{const r=sk.getBoundingClientRect();vd.currentTime=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width))*(vd.duration||0);upd()};
+sk.addEventListener('pointerdown',e=>{seek(e);sk.setPointerCapture(e.pointerId);const mv=ev=>seek(ev);sk.addEventListener('pointermove',mv);sk.addEventListener('pointerup',()=>sk.removeEventListener('pointermove',mv),{once:true})});
+const R=[1,1.25,1.5,2];spd.addEventListener('click',()=>{const n=R[(R.indexOf(vd.playbackRate)+1)%R.length];vd.playbackRate=n;spd.textContent=n+'x'});
+mu.addEventListener('click',()=>{vd.muted=!vd.muted;mu.querySelector('.mw').style.opacity=vd.muted?0:1});
+vp.querySelector('.vfs').addEventListener('click',()=>{const f=document.fullscreenElement;if(f)document.exitFullscreen();else (vp.requestFullscreen||vp.webkitRequestFullscreen||(()=>vd.webkitEnterFullscreen&&vd.webkitEnterFullscreen())).call(vp)});
+vp.addEventListener('keydown',e=>{if(e.target!==vp&&e.target!==sk)return;if(e.key===' '||e.key==='k'){e.preventDefault();tog()}else if(e.key==='ArrowRight'){vd.currentTime+=5}else if(e.key==='ArrowLeft'){vd.currentTime-=5}});
+let it;const wake=()=>{vp.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>vp.classList.add('idle'),2200)};vp.addEventListener('pointermove',wake);vp.addEventListener('pointerdown',wake);
+}
 function render(){
 list.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="n">${i<7?i+1:'★'}</span><span>${l.t}</span></button>`).join('');
 const l=L[cur],last=cur===L.length-1;
@@ -931,7 +988,7 @@ ${l.k.length?`<div><h3>คีย์ลัด</h3><div class="keys">${l.k.map(([a
 <div class="ex"><h3>${last?'ส่งงานและตรวจงาน':'ลองทำ'}</h3><ol>${l.e.map(x=>`<li>${x}</li>`).join('')}</ol></div>
 <div class="pager"><button type="button" id="prev" ${cur===0?'disabled':''}>← บทก่อนหน้า</button><button type="button" id="next" ${last?'disabled':''}>บทถัดไป →</button></div>`;
 if(innerWidth<=860&&list.scrollWidth>list.clientWidth){const a=list.querySelector('[aria-current=true]');if(a)list.scrollTo({left:a.getBoundingClientRect().left-list.getBoundingClientRect().left+list.scrollLeft-12,behavior:'smooth'})}
-pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
+renderVideo();pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
 }
 function go(i,scroll){dir=i>=cur?1:-1;cur=i;try{localStorage.setItem('ps-lesson',i)}catch(e){}render();if(scroll)document.getElementById('lessons').scrollIntoView()}
 list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});
