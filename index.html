@@ -738,6 +738,24 @@ figure[data-enter]{cursor:pointer}
 .dlcbox button[aria-current=true]{background:#F49424;color:#0D0D0D}
 .dlcbox button[aria-current=true] .n{background:#0D0D0D!important;color:#F49424!important}
 @media(max-width:860px){#dlist{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.dlcbox button{flex:0 0 auto;width:auto;white-space:nowrap;border:1px solid rgba(244,148,36,.5)}}
+
+/* DLC loading window */
+.dlcm{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:rgba(5,5,5,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);animation:dlcf .25s ease both;padding:20px}
+.dlcm[hidden]{display:none}
+.dlcm.out{animation:dlcfo .26s ease both}
+@keyframes dlcf{from{opacity:0}}@keyframes dlcfo{to{opacity:0}}
+.dlcw{width:min(460px,100%);background:#141414;border:2px solid #F49424;border-radius:20px;padding:26px 26px 22px;color:#F2F2F2;box-shadow:0 30px 80px -20px rgba(244,148,36,.45);animation:dlcp .4s cubic-bezier(.3,1.5,.5,1) both}
+@keyframes dlcp{from{transform:scale(.85) translateY(20px);opacity:0}}
+.dlcwh{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.dlcmn{font:700 14px/1 'Kanit',sans-serif;padding:7px 10px;border-radius:8px;background:#2A2A2A;color:#F49424}
+.dlcmt{margin:0 0 18px;font:700 20px/1.35 'Kanit',sans-serif}
+.dlcbar{height:14px;border-radius:999px;background:#262626;overflow:hidden;position:relative}
+.dlcbar i{position:absolute;inset:0 auto 0 0;width:0;border-radius:inherit;background:repeating-linear-gradient(-45deg,#F49424 0 12px,#FFB65C 12px 24px);background-size:34px 100%;animation:dlcs .6s linear infinite;box-shadow:0 0 18px rgba(244,148,36,.7)}
+@keyframes dlcs{to{background-position:34px 0}}
+.dlcrow{display:flex;justify-content:space-between;margin-top:10px;font:600 14px/1 'Kanit',sans-serif;color:#BDBDBD}
+.dlcpc{color:#F49424;font-variant-numeric:tabular-nums}
+.dlcm.done .dlcst{color:#5BD28A}.dlcm.done .dlcw{border-color:#5BD28A;box-shadow:0 30px 80px -20px rgba(91,210,138,.45)}
+.dlcm.done .dlcbar i{background:#5BD28A;animation:none}
 </style>
 </head>
 <body>
@@ -968,6 +986,7 @@ figure[data-enter]{cursor:pointer}
 <figure class="lbf"><img id="lbI" alt=""><figcaption id="lbC"></figcaption></figure>
 <button type="button" class="lbn lbnx" id="lbN" aria-label="รูปถัดไป">›</button>
 </div>
+<div class="dlcm" id="dlcm" hidden role="dialog" aria-modal="true" aria-label="กำลังโหลด DLC"><div class="dlcw"><div class="dlcwh"><span class="dlct">DLC</span><span class="dlcmn">D1</span></div><p class="dlcmt">DLC</p><div class="dlcbar"><i></i></div><div class="dlcrow"><span class="dlcst">กำลังเชื่อมต่อ…</span><span class="dlcpc">0%</span></div></div></div>
 <div id="wipe" aria-hidden="true"><div class="wl"><img src="logo-b.png" alt="" style="height:64px;width:auto"><span id="wtxt">เข้าสู่ห้องเรียน</span></div></div>
 <footer class="ft">
 <div class="wrap ftg">
@@ -1085,7 +1104,14 @@ if(innerWidth<=860&&list.scrollWidth>list.clientWidth){const a=list.querySelecto
 renderVideo();pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
 }
 function go(i,scroll){dir=i>=cur?1:-1;cur=i;try{localStorage.setItem(C.store,i)}catch(e){}render();if(scroll)document.getElementById('lessons').scrollIntoView()}
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dlcLoad(+b.dataset.i)});
+/* DLC loading window: bar fills over 5s, then opens the lesson */
+function dlcLoad(i){const M=document.getElementById('dlcm');if(!M.hidden)return;const l=L[i],bar=M.querySelector('.dlcbar i'),pc=M.querySelector('.dlcpc'),st=M.querySelector('.dlcst');
+M.querySelector('.dlcmt').textContent=C.lab(i)+' · '+l.t;M.querySelector('.dlcmn').textContent=C.num(i);M.classList.remove('done');M.hidden=false;
+const T=5000,t0=performance.now(),msgs=['กำลังเชื่อมต่อ…','กำลังดาวน์โหลด DLC…','กำลังแตกไฟล์…','กำลังติดตั้ง…'];
+const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<1?1-Math.pow(1-k,1.6):1,v=Math.round(e*100);bar.style.width=v+'%';pc.textContent=v+'%';st.textContent=k<1?msgs[Math.min(3,Math.floor(k*4))]:'ติดตั้งเสร็จ!';
+if(k<1)requestAnimationFrame(step);else{M.classList.add('done');setTimeout(()=>{M.classList.add('out');setTimeout(()=>{M.hidden=true;M.classList.remove('out');go(i,innerWidth<=860)},260)},550)}};
+bar.style.width='0%';requestAnimationFrame(step)}
 pane.addEventListener('click',e=>{if(e.target.id==='prev'&&cur>0)go(cur-1,true);if(e.target.id==='next'&&cur<L.length-1)go(cur+1,true)});
 document.querySelector('[data-go]').addEventListener('click',()=>go(C.fin,true));
 addEventListener('hashchange',()=>{if(location.hash==='#class'||location.hash==='#mockup'){setCourse(location.hash==='#mockup'?'mk':'sk');show(true)}});
