@@ -756,6 +756,11 @@ figure[data-enter]{cursor:pointer}
 .dlcpc{color:#F49424;font-variant-numeric:tabular-nums}
 .dlcm.done .dlcst{color:#5BD28A}.dlcm.done .dlcw{border-color:#5BD28A;box-shadow:0 30px 80px -20px rgba(91,210,138,.45)}
 .dlcm.done .dlcbar i{background:#5BD28A;animation:none}
+
+.lcol .dlcbox,.dlcbox{position:relative}
+.dlcnew{position:absolute;top:-12px;right:-10px;padding:6px 11px;border-radius:999px;background:#E5484D;color:#fff;font:800 12px/1 'Kanit',sans-serif;letter-spacing:.1em;box-shadow:0 6px 16px rgba(229,72,77,.5);transform:rotate(8deg);animation:dlcnw 1.8s ease-in-out infinite}
+@keyframes dlcnw{0%,100%{transform:rotate(8deg) scale(1)}50%{transform:rotate(8deg) scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.dlcnew{animation:none}}
 </style>
 </head>
 <body>
@@ -914,7 +919,7 @@ figure[data-enter]{cursor:pointer}
 <div class="sec-head"><h2>บทเรียน <span class="ctn" id="ctn">Photoshop - Skibidi</span></h2><p>คีย์ลัดเป็นของ Windows · บน Mac ใช้ <kbd>Cmd</kbd> แทน <kbd>Ctrl</kbd> และ <kbd>Option</kbd> แทน <kbd>Alt</kbd></p></div>
 <div class="feat"><a class="slidebtn" href="photoshop-part1.pdf" target="_blank" rel="noopener"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="5" width="26" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><path d="M16 22v5M10 28h12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><path d="M13 10l6 3.5-6 3.5z" fill="currentColor"/></svg><span>สไลด์</span><small>PDF · เปิดแท็บใหม่ ↗</small></a></div>
 <div class="lessons">
-<div class="lcol"><nav class="list" aria-label="รายการบทเรียน"><div id="list"></div></nav><nav class="list dlcbox" id="dlcbox" aria-label="DLC เนื้อหาเสริม" hidden><div class="dlch"><span class="dlct">DLC</span><span>เนื้อหาเสริม · เลือกเรียนได้</span></div><div id="dlist"></div></nav></div>
+<div class="lcol"><nav class="list" aria-label="รายการบทเรียน"><div id="list"></div></nav><nav class="list dlcbox" id="dlcbox" aria-label="DLC เนื้อหาเสริม" hidden><div class="dlch"><span class="dlct">DLC</span><span>เนื้อหาเสริม · เลือกเรียนได้</span></div><span class="dlcnew" aria-label="ใหม่">NEW</span><div id="dlist"></div></nav></div>
 <div class="rcol"><div class="vbox" id="vbox"></div><article class="pane" id="pane" aria-live="polite"></article></div>
 </div>
 </div>
