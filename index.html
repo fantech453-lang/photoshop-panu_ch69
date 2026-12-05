@@ -1104,15 +1104,17 @@ if(innerWidth<=860&&list.scrollWidth>list.clientWidth){const a=list.querySelecto
 renderVideo();pane.style.setProperty('--dx',(dir*32)+'px');pane.classList.remove('sw');void pane.offsetWidth;pane.classList.add('sw');
 }
 function go(i,scroll){dir=i>=cur?1:-1;cur=i;try{localStorage.setItem(C.store,i)}catch(e){}render();if(scroll)document.getElementById('lessons').scrollIntoView()}
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dlcLoad(+b.dataset.i)});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(+b.dataset.i,innerWidth<=860)});document.getElementById('dlist').addEventListener('click',e=>{const b=e.target.closest('button');if(b)dlcLoad(+b.dataset.i,innerWidth<=860)});
 /* DLC loading window: bar fills over 5s, then opens the lesson */
-function dlcLoad(i){const M=document.getElementById('dlcm');if(!M.hidden)return;const l=L[i],bar=M.querySelector('.dlcbar i'),pc=M.querySelector('.dlcpc'),st=M.querySelector('.dlcst');
+const dlcDone=new Set();
+function dlcLoad(i,scroll){if(dlcDone.has(C.key+i)){go(i,scroll);return}const M=document.getElementById('dlcm');if(!M.hidden)return;const l=L[i],bar=M.querySelector('.dlcbar i'),pc=M.querySelector('.dlcpc'),st=M.querySelector('.dlcst');
 M.querySelector('.dlcmt').textContent=C.lab(i)+' · '+l.t;M.querySelector('.dlcmn').textContent=C.num(i);M.classList.remove('done');M.hidden=false;
-const T=5000,t0=performance.now(),msgs=['กำลังเชื่อมต่อ…','กำลังดาวน์โหลด DLC…','กำลังแตกไฟล์…','กำลังติดตั้ง…'];
+const T=3500,t0=performance.now(),msgs=['กำลังเชื่อมต่อ…','กำลังดาวน์โหลด DLC…','กำลังแตกไฟล์…','กำลังติดตั้ง…'];
 const step=t=>{const k=Math.min(1,(t-t0)/T),e=k<1?1-Math.pow(1-k,1.6):1,v=Math.round(e*100);bar.style.width=v+'%';pc.textContent=v+'%';st.textContent=k<1?msgs[Math.min(3,Math.floor(k*4))]:'ติดตั้งเสร็จ!';
-if(k<1)requestAnimationFrame(step);else{M.classList.add('done');setTimeout(()=>{M.classList.add('out');setTimeout(()=>{M.hidden=true;M.classList.remove('out');go(i,innerWidth<=860)},260)},550)}};
+if(k<1)requestAnimationFrame(step);else{M.classList.add('done');setTimeout(()=>{M.classList.add('out');setTimeout(()=>{M.hidden=true;M.classList.remove('out');dlcDone.add(C.key+i);go(i,scroll)},260)},550)}};
 bar.style.width='0%';requestAnimationFrame(step)}
-pane.addEventListener('click',e=>{if(e.target.id==='prev'&&cur>0)go(cur-1,true);if(e.target.id==='next'&&cur<L.length-1)go(cur+1,true)});
+const isDlc=i=>C.dlc&&i>=C.dlc[0]&&i<=C.dlc[1];
+pane.addEventListener('click',e=>{if(e.target.id==='prev'&&cur>0){isDlc(cur-1)?dlcLoad(cur-1,true):go(cur-1,true)}if(e.target.id==='next'&&cur<L.length-1){isDlc(cur+1)?dlcLoad(cur+1,true):go(cur+1,true)}});
 document.querySelector('[data-go]').addEventListener('click',()=>go(C.fin,true));
 addEventListener('hashchange',()=>{if(location.hash==='#class'||location.hash==='#mockup'){setCourse(location.hash==='#mockup'?'mk':'sk');show(true)}});
 addEventListener('hashchange',()=>{const x=fromHash();if(x!==null){setCourse(/^#mockup/.test(location.hash)?'mk':'sk');show(true);go(x);document.getElementById('lessons').scrollIntoView()}});
