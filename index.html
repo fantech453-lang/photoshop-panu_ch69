@@ -727,6 +727,15 @@ figure[data-enter]{cursor:pointer}
 [data-cd="btn"]{font-variant-numeric:tabular-nums}
 .cdn{display:inline-flex;align-items:baseline;gap:6px}.cdn b{font:700 1.05em/1 ui-monospace,Menlo,Consolas,monospace;letter-spacing:.02em}
 .ctn{display:block;font-size:.5em;color:var(--o,#F49424);margin-top:6px;letter-spacing:.01em}
+
+/* DLC group in lesson list */
+.dlcg{margin:10px 0;padding:10px 8px 8px;border:2px solid #F49424;border-radius:14px;background:linear-gradient(180deg,rgba(244,148,36,.14),rgba(244,148,36,.04));position:relative}
+.dlch{display:flex;align-items:center;gap:10px;padding:2px 6px 8px;font:600 14px/1.2 'Kanit',sans-serif;color:var(--soft)}
+.dlct{font:800 14px/1 'Kanit',sans-serif;letter-spacing:.08em;padding:6px 10px;border-radius:7px;background:#F49424;color:#0D0D0D;box-shadow:0 4px 14px rgba(244,148,36,.35)}
+.dlcg .n{background:#F49424!important;color:#0D0D0D!important;font-size:13px}
+.dlcg button[aria-current=true]{background:#F49424;color:#0D0D0D}
+.dlcg button[aria-current=true] .n{background:#0D0D0D!important;color:#F49424!important}
+@media(max-width:860px){.dlcg{display:flex;gap:8px;margin:0;padding:8px;flex:0 0 auto;align-items:center}.dlch{padding:0 4px}.dlch span:last-child{display:none}}
 </style>
 </head>
 <body>
@@ -1014,7 +1023,7 @@ const VID_SK=[{gd:'1xqnOUK3wwxek_L23YSmtDggRBA9XYAYM'},{gd:'1u0MfNFSVct_JTGw3Ppy
 const VID_MK=[null,null,null,null,null,null];
 const COURSES={
 sk:{key:'sk',name:'Photoshop - Skibidi',L:L_SK,art:ART_SK,VID:VID_SK,pdf:'photoshop-part1.pdf',pages:19,meta:'ส่วนที่ 1',fin:7,finText:'โพสต์โปสเตอร์ 1080×1350 px ใช้ครบ 7 หัวข้อ',lab:i=>i<7?'บทที่ '+(i+1):'งานท้ายบท',num:i=>i<7?i+1:'★',store:'ps-lesson',hash:'class',lh:'lesson-'},
-mk:{key:'mk',name:'Photoshop - Mockup',L:L_MK,art:ART_MK,VID:VID_MK,pdf:'mockup-slides.pdf',pages:16,meta:'Mockup',fin:5,lab:i=>i<2?'บทที่ '+(i+1):i<5?'DLC '+(i-1):'งานท้ายบท',num:i=>i<2?i+1:i<5?'D'+(i-1):'★',finText:'ออกแบบม็อกอัพตามสไตล์ของตัวเอง 1 ชิ้น ส่ง PSD + JPG',store:'ps-lesson-mk',hash:'mockup',lh:'mockup-'}};
+mk:{key:'mk',name:'Photoshop - Mockup',L:L_MK,art:ART_MK,VID:VID_MK,pdf:'mockup-slides.pdf',pages:16,dlc:[2,4],meta:'Mockup',fin:5,lab:i=>i<2?'บทที่ '+(i+1):i<5?'DLC '+(i-1):'งานท้ายบท',num:i=>i<2?i+1:i<5?'D'+(i-1):'★',finText:'ออกแบบม็อกอัพตามสไตล์ของตัวเอง 1 ชิ้น ส่ง PSD + JPG',store:'ps-lesson-mk',hash:'mockup',lh:'mockup-'}};
 let C=COURSES.sk,L=C.L,art=C.art,VID=C.VID;
 const list=document.getElementById('list'),pane=document.getElementById('pane');
 let cur=0,dir=1;
@@ -1059,7 +1068,8 @@ vp.addEventListener('keydown',e=>{if(e.target!==vp&&e.target!==sk)return;if(e.ke
 let it;const wake=()=>{vp.classList.remove('idle');clearTimeout(it);it=setTimeout(()=>vp.classList.add('idle'),2200)};vp.addEventListener('pointermove',wake);vp.addEventListener('pointerdown',wake);
 }
 function render(){
-list.innerHTML=L.map((l,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="n">${C.num(i)}</span><span>${l.t}</span></button>`).join('');
+{const btn=(l,i)=>`<button type="button" data-i="${i}" aria-current="${i===cur}"><span class="n">${C.num(i)}</span><span>${l.t}</span></button>`,g=C.dlc;
+list.innerHTML=!g?L.map(btn).join(''):L.slice(0,g[0]).map((l,i)=>btn(l,i)).join('')+`<div class="dlcg"><div class="dlch"><span class="dlct">DLC</span><span>เนื้อหาเสริม · เลือกเรียนได้</span></div>${L.slice(g[0],g[1]+1).map((l,k)=>btn(l,g[0]+k)).join('')}</div>`+L.slice(g[1]+1).map((l,k)=>btn(l,g[1]+1+k)).join('')}
 const l=L[cur],last=cur===L.length-1,fin=cur===C.fin;
 const sl=l.s[0]===l.s[1]?`สไลด์หน้า ${l.s[0]}`:`สไลด์หน้า ${l.s[0]}–${l.s[1]}`;
 pane.innerHTML=`<div><p class="meta">${C.meta} · ${C.lab(cur)}</p><h2>${l.t}</h2><p class="intro">${l.i}</p></div>
